@@ -98,7 +98,7 @@ export default function Navigation() {
         <div className="flex justify-between items-center px-4 md:px-8 lg:px-16 h-16">
           <Link
             href="/"
-            className="font-display text-xl font-bold tracking-tight text-off-white hover:text-signal-orange transition-colors"
+            className="font-display text-xl font-bold tracking-tight text-off-white hover:text-signal-orange transition-colors active:scale-97"
           >
             AFTER//BUILD
           </Link>
@@ -111,7 +111,7 @@ export default function Navigation() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
-                  className={`relative text-xs lg:text-sm font-mono uppercase tracking-wider transition-colors duration-200 py-1 ${
+                  className={`relative text-xs lg:text-sm font-mono uppercase tracking-wider transition-colors duration-200 py-1 active:scale-95 ${
                     active ? 'text-signal-orange' : 'text-off-white/60 hover:text-off-white'
                   }`}
                 >
@@ -138,7 +138,7 @@ export default function Navigation() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="w-10 h-10 flex items-center justify-center text-off-white border border-off-white/20 hover:border-signal-orange focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-orange"
+            className="w-10 h-10 flex items-center justify-center text-off-white border border-off-white/20 hover:border-signal-orange focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-orange active:scale-90 transition-transform"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-menu"
@@ -165,7 +165,7 @@ export default function Navigation() {
                     key={item.href}
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
-                    className={`block py-3 text-sm font-mono uppercase border-b border-off-white/10 last:border-b-0 transition-colors duration-200 ${
+                    className={`block py-3 text-sm font-mono uppercase border-b border-off-white/10 last:border-b-0 transition-colors duration-200 active:text-signal-orange ${
                       active ? 'text-signal-orange' : 'text-off-white/80 hover:text-signal-orange'
                     }`}
                     onClick={() => setMobileOpen(false)}

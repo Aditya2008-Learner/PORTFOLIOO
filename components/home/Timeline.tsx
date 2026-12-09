@@ -3,39 +3,7 @@
 import { useRef, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { gsap } from 'gsap'
-
-const timelineEvents = [
-  {
-    year: '2023',
-    title: 'Started Web Development Journey',
-    description: 'Began learning HTML, CSS, and JavaScript fundamentals.',
-    type: 'milestone',
-  },
-  {
-    year: '2023',
-    title: 'First Portfolio Website',
-    description: 'Built and deployed first static portfolio using vanilla HTML/CSS.',
-    type: 'project',
-  },
-  {
-    year: '2024',
-    title: 'Mastered React Ecosystem',
-    description: 'Deep dive into React patterns, hooks, and state management.',
-    type: 'learning',
-  },
-  {
-    year: '2024',
-    title: 'Experimented with GSAP',
-    description: 'Integrated advanced animations and scroll triggers in multiple projects.',
-    type: 'achievement',
-  },
-  {
-    year: '2025',
-    title: 'Building AFTER//BUILD',
-    description: 'Creating an experimental brutalist portfolio from scratch.',
-    type: 'project',
-  },
-]
+import { timelineEvents } from '@/lib/timeline'
 
 export default function Timeline() {
   const carouselRef = useRef<HTMLDivElement>(null)
@@ -118,72 +86,89 @@ export default function Timeline() {
   return (
     <section id="timeline" data-section="timeline" className="py-24 px-4 md:px-8 lg:px-16">
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-          <div>
-            <h2 className="text-4xl md:text-5xl font-display uppercase tracking-wider mb-4">
-              <span className="text-off-white">DEVELOPMENT</span>{' '}
-              <span className="text-signal-orange">TIMELINE</span>
-            </h2>
-            <div className="w-24 h-px bg-signal-orange" />
-          </div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div>
+              <h2 className="text-4xl md:text-5xl font-display uppercase tracking-wider mb-4">
+                <span className="text-off-white">DEVELOPMENT</span>{' '}
+                <span className="text-signal-orange">TIMELINE</span>
+              </h2>
+              <div className="w-24 h-px bg-signal-orange" />
+            </div>
 
-          <div className="hidden lg:flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => stepCarousel(-1)}
-              className="w-10 h-10 border border-off-white/20 text-off-white font-mono hover:border-signal-orange hover:text-signal-orange transition-colors"
-              aria-label="Scroll timeline left"
-            >
-              ←
-            </button>
-            <button
-              type="button"
-              onClick={() => stepCarousel(1)}
-              className="w-10 h-10 border border-off-white/20 text-off-white font-mono hover:border-signal-orange hover:text-signal-orange transition-colors"
-              aria-label="Scroll timeline right"
-            >
-              →
-            </button>
+            <div className="hidden lg:flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => stepCarousel(-1)}
+                className="scroll-btn w-10 h-10 border border-off-white/20 text-off-white font-mono hover:border-signal-orange hover:text-signal-orange"
+                aria-label="Scroll timeline left"
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                onClick={() => stepCarousel(1)}
+                className="scroll-btn w-10 h-10 border border-off-white/20 text-off-white font-mono hover:border-signal-orange hover:text-signal-orange"
+                aria-label="Scroll timeline right"
+              >
+                →
+              </button>
+            </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Desktop Horizontal Scroll Carousel */}
-        <div
-          ref={carouselRef}
-          className="hidden lg:block relative overflow-x-auto pb-8 hide-scrollbar select-none touch-scroll cursor-grab active:cursor-grabbing"
-          tabIndex={0}
-          role="region"
-          aria-label="Development timeline carousel"
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
         >
-          <div className="relative flex items-start space-x-12 min-w-max pr-12 pt-4">
-            <div className="absolute left-8 right-8 top-12 h-px bg-signal-orange/25" aria-hidden="true" />
-            {timelineEvents.map((event, index) => (
-              <motion.article
-                key={`${event.year}-${event.title}`}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
-                className="relative flex-shrink-0 w-72 border border-off-white/10 bg-obsidian p-6 hover:border-signal-orange transition-colors"
-              >
-                <div className="relative z-10 w-16 h-16 bg-signal-orange text-obsidian rounded-full flex items-center justify-center font-mono text-sm font-bold mb-6">
-                  {event.year}
-                </div>
+          <div
+            ref={carouselRef}
+            className="hidden lg:block relative overflow-x-auto pb-8 hide-scrollbar select-none touch-scroll cursor-grab active:cursor-grabbing"
+            tabIndex={0}
+            role="region"
+            aria-label="Development timeline carousel"
+          >
+            <div className="relative flex items-start space-x-12 min-w-max pr-12 pt-4">
+              <div className="absolute left-8 right-8 top-12 h-px bg-signal-orange/25" aria-hidden="true" />
+              {timelineEvents.map((event, index) => (
+                <motion.article
+                  key={`${event.year}-${event.title}`}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-50px' }}
+                  transition={{ duration: 0.4, delay: index * 0.08 }}
+                  className="relative flex-shrink-0 w-72 border border-off-white/10 bg-obsidian p-6 hover:border-signal-orange transition-colors"
+                >
+                  <div className="relative z-10 w-16 h-16 bg-signal-orange text-obsidian rounded-full flex items-center justify-center font-mono text-sm font-bold mb-6">
+                    {event.year}
+                  </div>
 
-                <h3 className="text-xl font-display uppercase mb-2">{event.title}</h3>
-                <p className="text-sm text-off-white/70 font-body leading-relaxed">
-                  {event.description}
-                </p>
-                <div className="mt-4 text-xs font-mono uppercase text-signal-orange">
-                  {event.type}
-                </div>
-              </motion.article>
-            ))}
+                  <h3 className="text-xl font-display uppercase mb-2">{event.title}</h3>
+                  <p className="text-sm text-off-white/70 font-body leading-relaxed">
+                    {event.description}
+                  </p>
+                  <div className="mt-4 text-xs font-mono uppercase text-signal-orange">
+                    {event.type}
+                  </div>
+                </motion.article>
+              ))}
+            </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Mobile / Tablet Vertical Timeline */}
-        <div className="lg:hidden relative">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.15 }}
+          className="lg:hidden relative"
+        >
           <div className="absolute left-6 top-0 bottom-0 w-px bg-signal-orange/20" aria-hidden="true" />
           <div className="space-y-8">
             {timelineEvents.map((event, index) => (
@@ -213,7 +198,7 @@ export default function Timeline() {
               </motion.article>
             ))}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   )
