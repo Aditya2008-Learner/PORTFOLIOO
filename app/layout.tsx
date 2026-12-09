@@ -1,17 +1,24 @@
 import '../styles/globals.css'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Space_Grotesk, JetBrains_Mono } from 'next/font/google'
+import { Inter, Space_Grotesk, JetBrains_Mono } from 'next/font/google'
 import CustomCursor from '@/components/cursor/CustomCursor'
 import Navigation from '@/components/navigation/Navigation'
+import ScrollProgressAndTop from '@/components/navigation/ScrollProgressAndTop'
 import { METADATA_BASE } from '@/lib/metadata'
 import TransitionProvider from '@/components/animations/TransitionProvider'
 import ScrollTriggerProvider from '@/components/animations/ScrollTriggerProvider'
 
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+})
+
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
   variable: '--font-space-grotesk',
-  weight: ['400', '700'],
+  weight: ['400', '500', '700'],
   display: 'swap',
 })
 
@@ -60,26 +67,24 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html 
-      lang="en" 
+    <html
+      lang="en"
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
       <head />
       <body className="min-h-screen bg-obsidian text-off-white font-body transition-colors duration-300 overflow-x-hidden">
-        {/* Skip to Content Link for Accessibility */}
-        <Link href="#main-content" className="skip-to-content sr-only focus:not:sr-only focus:first-child" tabIndex={0}>
+        <Link href="#main-content" className="skip-to-content">
           Skip to content
         </Link>
 
         <ScrollTriggerProvider>
-          <TransitionProvider>
-            <Navigation />
-            <main id="main-content" tabIndex={-1} className="focus:outline-none">
-              {children}
-            </main>
-            <CustomCursor />
-          </TransitionProvider>
+          <Navigation />
+          <ScrollProgressAndTop />
+          <main id="main-content" tabIndex={-1} className="focus:outline-none">
+            <TransitionProvider>{children}</TransitionProvider>
+          </main>
+          <CustomCursor />
         </ScrollTriggerProvider>
       </body>
     </html>

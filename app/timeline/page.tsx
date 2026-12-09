@@ -13,7 +13,7 @@ const timelineEvents = [
 
 export default function TimelinePage() {
   return (
-    <main className="min-h-screen bg-obsidian text-off-white">
+    <div className="min-h-screen bg-obsidian text-off-white">
       <section className="py-32 px-4 md:px-8 lg:px-16">
         <h1 className="text-6xl md:text-7xl lg:text-8xl font-display uppercase tracking-tight mb-12">
           <span className="text-off-white">TIMELINE</span>
@@ -21,13 +21,13 @@ export default function TimelinePage() {
 
         <div className="max-w-4xl mx-auto">
           <div className="relative">
-            <div className="absolute left-8 top-0 bottom-0 w-px bg-signal-orange/20" />
+            <div className="absolute left-8 top-0 bottom-0 w-px bg-signal-orange/20" aria-hidden="true" />
 
             <div className="space-y-24">
               {timelineEvents.map((event, index) => (
                 <div key={index} className="relative flex items-start gap-8">
                   <div className="flex-shrink-0">
-                    <div className="w-20 h-20 bg-signal-orange rounded-full flex items-center justify-center font-mono text-sm font-medium">
+                    <div className="w-20 h-20 bg-signal-orange text-obsidian rounded-full flex items-center justify-center font-mono text-sm font-bold">
                       {event.year}
                     </div>
                   </div>
@@ -43,6 +43,6 @@ export default function TimelinePage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

@@ -12,12 +12,12 @@ export default function ContactPage() {
   }
 
   return (
-    <main className="min-h-screen bg-obsidian text-off-white">
+    <div className="min-h-screen bg-obsidian text-off-white">
       <section className="py-32 px-4 md:px-8 lg:px-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.6 }}
         >
           <h1 className="text-6xl md:text-7xl lg:text-8xl font-display uppercase tracking-tight mb-12">
             <span className="text-off-white">CONTACT</span>
@@ -25,25 +25,26 @@ export default function ContactPage() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
           className="max-w-2xl mx-auto"
         >
           {submitted ? (
             <div className="text-center py-24">
-              <div className="text-8xl mb-8">📬</div>
+              <div className="text-6xl font-mono text-signal-orange mb-6" aria-hidden="true">✓</div>
               <h2 className="text-3xl font-display mb-6">Message Sent</h2>
               <p className="text-lg text-off-white/70 font-body">
-                Thanks for reaching out. I'll get back to you shortly.
+                Thanks for reaching out. I&apos;ll get back to you shortly.
               </p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-8">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="text-xs font-mono text-off-white/40 mb-2 block">NAME</label>
+                  <label htmlFor="page-name" className="text-xs font-mono text-off-white/60 mb-2 block">NAME</label>
                   <input
+                    id="page-name"
                     type="text"
                     name="name"
                     required
@@ -52,8 +53,9 @@ export default function ContactPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-mono text-off-white/40 mb-2 block">EMAIL</label>
+                  <label htmlFor="page-email" className="text-xs font-mono text-off-white/60 mb-2 block">EMAIL</label>
                   <input
+                    id="page-email"
                     type="email"
                     name="email"
                     required
@@ -64,8 +66,9 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <label className="text-xs font-mono text-off-white/40 mb-2 block">MESSAGE</label>
+                <label htmlFor="page-message" className="text-xs font-mono text-off-white/60 mb-2 block">MESSAGE</label>
                 <textarea
+                  id="page-message"
                   name="message"
                   rows={6}
                   required
@@ -100,6 +103,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

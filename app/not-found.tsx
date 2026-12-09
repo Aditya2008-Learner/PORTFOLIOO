@@ -7,12 +7,12 @@ export const metadata = {
 
 export default function NotFoundPage() {
   return (
-    <main className="min-h-screen bg-obsidian text-off-white flex items-center justify-center">
+    <div className="min-h-screen bg-obsidian text-off-white flex items-center justify-center">
       <div className="text-center px-4">
         <div className="text-8xl font-bold mb-6 text-signal-orange">404</div>
         <h1 className="text-3xl font-display uppercase mb-4">Lost in the void</h1>
         <p className="text-off-white/60 font-body mb-8 max-w-md mx-auto">
-          The page you're looking for doesn't exist or has moved on.
+          The page you&apos;re looking for doesn&apos;t exist or has moved on.
         </p>
         <Link
           href="/"
@@ -21,6 +21,6 @@ export default function NotFoundPage() {
           Go Home
         </Link>
       </div>
-    </main>
+    </div>
   )
 }

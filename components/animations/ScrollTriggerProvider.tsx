@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
+import { usePathname } from 'next/navigation'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -13,32 +14,35 @@ interface ScrollTriggerProviderProps {
 }
 
 export default function ScrollTriggerProvider({ children }: ScrollTriggerProviderProps) {
-  const [isReady, setIsReady] = useState(false)
+  const pathname = usePathname()
 
   useEffect(() => {
-    // Mark ScrollTrigger as ready
-    setIsReady(true)
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    // Global ScrollTrigger settings
-    gsap.globalTimeline.vars = {
-      scrollTrigger: {
-        start: 'top 80%',
-        end: 'bottom 20%',
-        toggleActions: 'play,inReversing,play,inReversing',
-      }
-    } as any
+    ScrollTrigger.defaults({
+      markers: false,
+    })
+
+    if (prefersReducedMotion) {
+      gsap.globalTimeline.timeScale(100)
+    } else {
+      gsap.globalTimeline.timeScale(1)
+    }
+
+    const timer = requestAnimationFrame(() => {
+      ScrollTrigger.refresh()
+    })
 
     return () => {
-      // Cleanup on unmount
-      if (gsap) {
-        gsap.globalTimeline.kill()
-      }
+      cancelAnimationFrame(timer)
+    }
+  }, [pathname])
+
+  useEffect(() => {
+    return () => {
+      ScrollTrigger.getAll().forEach((trigger) => trigger.kill())
     }
   }, [])
-
-  if (!isReady) {
-    return null
-  }
 
   return <>{children}</>
 }

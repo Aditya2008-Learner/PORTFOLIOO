@@ -41,3 +41,8 @@ coverage/
 # Misc
 .aider-desk/
 .aider.input.history
+
+# Project drafts (optional - add if you want to exclude draft projects)
+# projects/*.mdx  # Uncomment to exclude all projects
+# !projects/.template.mdx  # Keep the template
+.aider*
