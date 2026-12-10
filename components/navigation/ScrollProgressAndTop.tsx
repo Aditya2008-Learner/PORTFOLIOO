@@ -47,7 +47,7 @@ export default function ScrollProgressAndTop() {
         aria-hidden="true"
       >
         <div
-          className="h-full bg-signal-orange origin-left transition-transform duration-75 ease-out"
+          className="scroll-progress-bar h-full bg-signal-orange origin-left transition-transform duration-150 ease-out"
           style={{ transform: `scaleX(${scrollProgress})` }}
         />
       </div>
@@ -67,7 +67,7 @@ export default function ScrollProgressAndTop() {
             aria-label="Back to top"
             title="Back to top"
           >
-            ↑
+            ⏎+
           </motion.button>
         )}
       </AnimatePresence>

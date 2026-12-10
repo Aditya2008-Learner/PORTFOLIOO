@@ -48,49 +48,58 @@ export default function ProjectAnimations({ project }: ProjectAnimationsProps) {
       className="project-section mb-12 pb-12 border-b border-off-white/10"
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
+      transition={{ type: "spring", bounce: 0.15, duration: 0.5 }}
     >
       <Link
         href="/projects"
         className="font-mono text-sm text-off-white/60 hover:text-signal-orange transition-colors inline-block mb-8"
       >
-        ← All projects
+        ?+ All projects
       </Link>
 
-      <p className="font-mono text-xs text-grey mb-4">{project.period}</p>
-
-      <motion.h1
-        className="text-5xl md:text-7xl font-display uppercase tracking-tight mb-6"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.1 }}
-      >
-        {project.title}
-      </motion.h1>
-
-      <motion.p
-        className="text-lg text-off-white/70 mb-6 font-body"
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.15 }}
-      >
-        {project.description}
-      </motion.p>
-
       <motion.div
-        className="flex flex-wrap gap-2 mb-8"
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.2 }}
+        transition={{ staggerChildren: 0.05 }}
       >
-        {project.tech.map((tech) => (
-          <span
-            key={tech}
-            className="text-xs font-mono px-3 py-1 bg-signal-orange/10 text-signal-orange"
-          >
-            {tech}
-          </span>
-        ))}
+        <p className="font-mono text-xs text-grey mb-4">{project.period}</p>
+
+        <motion.h1
+          className="text-5xl md:text-7xl font-display uppercase tracking-tight mb-6"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: "spring", bounce: 0.15, duration: 0.5 }}
+        >
+          {project.title}
+        </motion.h1>
+
+        <motion.p
+          className="text-lg text-off-white/70 mb-6 font-body"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: "spring", bounce: 0.15, duration: 0.5 }}
+        >
+          {project.description}
+        </motion.p>
+
+        <motion.div
+          className="flex flex-wrap gap-2 mb-8"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: "spring", bounce: 0.15, duration: 0.5 }}
+        >
+          {project.tech.map((tech) => (
+            <motion.span
+              key={tech}
+              className="text-xs font-mono px-3 py-1 bg-signal-orange/10 text-signal-orange"
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ type: "spring", bounce: 0.15, duration: 0.5 }}
+            >
+              {tech}
+            </motion.span>
+          ))}
+        </motion.div>
       </motion.div>
 
       <div className="flex flex-wrap gap-4">

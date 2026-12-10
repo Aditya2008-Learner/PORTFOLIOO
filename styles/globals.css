@@ -85,6 +85,23 @@ body {
   }
 }
 
+/* Press Feedback for Project Filter Buttons */
+@media (hover: hover) and (pointer: fine) {
+  .project-filter-btn {
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .project-filter-btn:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Scroll Progress Bar Entrance Animation */
+@starting-style {
+  .scroll-progress-bar {
+    transform: scaleX(0);
+  }
+}
+
 /* Scrollbar Styles */
 ::-webkit-scrollbar {
   width: 8px;
