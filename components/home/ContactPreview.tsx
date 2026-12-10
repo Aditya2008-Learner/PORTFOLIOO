@@ -20,7 +20,7 @@ export default function ContactPreview() {
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText('hello@example.com')
+      await navigator.clipboard.writeText('contact@afterbuild.com')
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
     } catch {
@@ -141,7 +141,7 @@ export default function ContactPreview() {
                   onClick={handleCopyEmail}
                   className="text-lg font-display text-off-white hover:text-signal-orange transition-colors"
                 >
-                  hello@example.com
+                  contact@afterbuild.com
                 </button>
                 <span aria-live="polite" className="min-w-[60px] text-left">
                   <AnimatePresence>

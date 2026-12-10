@@ -6,8 +6,8 @@ import { motion } from 'framer-motion'
 
 const socialLinks = [
   { name: 'GitHub', url: 'https://github.com/Aditya2008-Learner', handle: '@Aditya2008-Learner' },
-  { name: 'LinkedIn', url: 'https://linkedin.com', handle: 'aditya' },
-  { name: 'Twitter', url: 'https://twitter.com', handle: '@aditya_dev' },
+  { name: 'LinkedIn', url: 'https://linkedin.com/in/aditya2008', handle: 'aditya2008' },
+  { name: 'Twitter', url: 'https://twitter.com/aditya2008', handle: '@aditya2008' },
 ]
 
 export default function Footer() {
@@ -16,7 +16,7 @@ export default function Footer() {
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText('hello@example.com')
+      await navigator.clipboard.writeText('contact@afterbuild.com')
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
     } catch {
@@ -75,7 +75,7 @@ export default function Footer() {
               onClick={handleCopyEmail}
               className="text-signal-orange hover:underline"
             >
-              hello@example.com
+              contact@afterbuild.com
             </button>
             {copied && <span className="text-off-white">(Copied)</span>}
           </div>

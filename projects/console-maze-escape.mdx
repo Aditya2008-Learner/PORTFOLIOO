@@ -1,0 +1,40 @@
+---
+title: "Console Maze Escape Deluxe"
+description: "A retro browser-based dungeon crawler featuring procedurally generated mazes, powered by a native C game engine."
+tech: ["C", "Python", "HTML/CSS", "ctypes", "FastAPI"]
+period: "2026"
+status: "published"
+featured: false
+image: "/og-image.svg"
+demo: "https://bruhhhh-gamma.vercel.app"
+github: "https://github.com/Aditya2008-Learner/PPS-project"
+date: "2026-11-29"
+---
+
+## Overview
+
+Console Maze Escape Deluxe is a high-performance retro browser-based dungeon crawler featuring procedurally generated mazes. Built with a C game engine compiled to a shared library (`game.dll`), bridged via Python `ctypes`, and streamed to modern browsers with **zero page reloads** and **zero JavaScript**.
+
+## Key Features
+
+- **Procedural Maze Generation**: Recursive backtracking algorithm generates complex mazes across 3 sizes (Small 15x15, Medium 21x21, Large 31x31).
+- **C Game Engine**: Native C code handles all game logic, collisions, and state management for deterministic performance.
+- **Zero-Reload Streaming**: Multipart stream server renders the maze at 30 FPS directly to an `<img>` tag without JavaScript.
+- **Direct Keyboard Controls**: Native WASD/Arrow key capture using Windows `GetAsyncKeyState` for immediate input response.
+- **Game Mechanics**: Collect coins, find keys, unlock doors, avoid traps, and reach the exit.
+
+## Architecture
+
+- **Frontend**: Pure HTML5 & CSS3 (no JavaScript)
+- **Backend**: Python HTTP server with multipart stream
+- **Engine**: C game engine compiled as shared library (`game.dll`)
+- **Bridge**: Python `ctypes` for C engine integration
+- **Generation**: Procedural maze generation with BFS validation
+
+## Technical Highlights
+
+- 100% C engine authority for game state
+- Deterministic maze generation with BFS solvability validation
+- 120-seed automated maze validation test suite
+- Thread-safe state synchronization
+- Serverless Vercel deployment

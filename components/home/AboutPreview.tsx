@@ -131,8 +131,8 @@ export default function AboutPreview() {
               <div>Focus: Experimental Web Development</div>
               <div>
                 Reach:{' '}
-                <a href="mailto:hello@example.com" className="text-signal-orange hover:underline">
-                  hello@example.com
+                <a href="mailto:contact@afterbuild.com" className="text-signal-orange hover:underline">
+                  contact@afterbuild.com
                 </a>
               </div>
             </div>
@@ -140,9 +140,9 @@ export default function AboutPreview() {
 
           <div className="grid grid-cols-2 gap-6 text-center">
             {[
-              { label: 'Projects', value: '12+' },
-              { label: 'Years', value: '3+' },
-              { label: 'Technologies', value: '15+' },
+              { label: 'Projects', value: '1+' },
+              { label: 'Years', value: '1' },
+              { label: 'Technologies', value: '7' },
               { label: 'Coffee', value: '∞' },
             ].map((stat, index) => (
               <motion.div
