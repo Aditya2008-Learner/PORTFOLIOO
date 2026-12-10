@@ -44,6 +44,14 @@ export function getProjectBySlug(slug: string): (ProjectMeta & { body: string })
       demo: data.demo || '',
       github: data.github || '',
       date: data.date || new Date().toISOString(),
+      overview: data.overview || '',
+      problem: data.problem || '',
+      approach: data.approach || '',
+      architecture: data.architecture || '',
+      challenges: Array.isArray(data.challenges) ? data.challenges : [],
+      results: data.results || '',
+      lessons: data.lessons || '',
+      screenshots: Array.isArray(data.screenshots) ? data.screenshots : [],
       body: content || '',
     }
   } catch (error) {

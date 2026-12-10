@@ -6,11 +6,10 @@ import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 
 const navItems = [
-  { label: 'HOME', href: '/' },
-  { label: 'PROJECTS', href: '/projects' },
-  { label: 'TIMELINE', href: '/timeline' },
-  { label: 'LABORATORY', href: '/laboratory' },
-  { label: 'ABOUT', href: '/about' },
+  { label: 'ARCHIVE', href: '/projects' },
+  { label: 'LAB', href: '/laboratory' },
+  { label: 'HISTORY', href: '/timeline' },
+  { label: 'PROFILE', href: '/about' },
   { label: 'CONTACT', href: '/contact' },
 ]
 
@@ -35,7 +34,7 @@ export default function Navigation() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
+      setScrolled(window.scrollY > 20)
     }
 
     handleScroll()
@@ -67,106 +66,86 @@ export default function Navigation() {
     return () => observer.disconnect()
   }, [pathname])
 
-  // Close mobile menu on Escape
-  useEffect(() => {
-    if (!mobileOpen) return
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setMobileOpen(false)
-      }
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [mobileOpen])
-
   const isActiveItem = (href: string): boolean => {
     if (href === '/') return activeSection === 'home'
-    return activeSection === href.slice(1)
+    return activeSection === href.slice(1) || pathname.startsWith(href)
   }
 
   return (
     <header
       ref={navRef}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${
         scrolled || mobileOpen
-          ? 'bg-obsidian/90 backdrop-blur-md border-b border-off-white/10'
-          : 'bg-transparent'
+          ? 'bg-obsidian border-graphite py-4'
+          : 'bg-transparent border-transparent py-8'
       }`}
     >
-      {/* Desktop Navigation - Edge Aligned */}
-      <nav className="hidden md:block" aria-label="Main navigation">
-        <div className="flex justify-between items-center px-4 md:px-8 lg:px-16 h-16">
-          <Link
-            href="/"
-            className="font-display text-xl font-bold tracking-tight text-off-white hover:text-signal-orange transition-colors active:scale-97"
-          >
-            AFTER//BUILD
-          </Link>
-
-          <div className="flex items-center gap-8">
-            {navItems.map((item) => {
-              const active = isActiveItem(item.href)
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? 'page' : undefined}
-                  className={`relative text-xs lg:text-sm font-mono uppercase tracking-wider transition-colors duration-200 py-1 active:scale-95 ${
-                    active ? 'text-signal-orange' : 'text-off-white/60 hover:text-off-white'
-                  }`}
-                >
-                  {item.label}
-                  {active && (
-                    <span
-                      className="absolute bottom-0 left-0 right-0 h-px bg-signal-orange"
-                      aria-hidden="true"
-                    />
-                  )}
-                </Link>
-              )
-            })}
+      <div className="max-w-[1800px] mx-auto flex justify-between items-center px-4 md:px-8 lg:px-16">
+        <Link
+          href="/"
+          className="group flex items-center gap-4 focus:outline-none"
+        >
+          <div className="w-8 h-8 bg-signal-orange flex items-center justify-center font-display font-bold text-obsidian text-lg group-hover:invert transition-all duration-300">
+            A
           </div>
-        </div>
-      </nav>
+          <span className="font-display text-xl font-bold tracking-tighter text-bone uppercase hidden sm:block">
+            After<span className="text-signal-orange">//</span>Build
+          </span>
+        </Link>
 
-      {/* Mobile Navigation */}
-      <nav className="md:hidden" aria-label="Mobile navigation">
-        <div className="flex justify-between items-center px-4 h-16">
-          <Link href="/" className="font-display text-lg font-bold text-off-white">
-            AFTER//BUILD
-          </Link>
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="w-10 h-10 flex items-center justify-center text-off-white border border-off-white/20 hover:border-signal-orange focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-orange active:scale-90 transition-transform"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-nav-menu"
+        {/* Desktop Navigation */}
+        <nav className="hidden md:flex items-center gap-px bg-graphite/20 border border-graphite/20" aria-label="Main navigation">
+          {navItems.map((item) => {
+            const active = isActiveItem(item.href)
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`relative px-6 py-2 text-[10px] font-mono uppercase tracking-[0.2em] transition-all duration-200 border-r last:border-r-0 border-graphite/20 ${
+                  active 
+                    ? 'bg-signal-orange text-obsidian font-bold' 
+                    : 'text-concrete hover:bg-graphite/10 hover:text-bone'
+                }`}
+              >
+                {item.label}
+              </Link>
+            )
+          })}
+        </nav>
+
+        {/* Mobile Navigation Toggle */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          className="md:hidden w-12 h-12 flex items-center justify-center text-bone border border-graphite hover:border-signal-orange focus:outline-none transition-colors"
+          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+        >
+          <div className="w-6 flex flex-col gap-1.5">
+            <span className={`h-0.5 w-full bg-current transition-transform ${mobileOpen ? 'rotate-45 translate-y-2' : ''}`} />
+            <span className={`h-0.5 w-full bg-current transition-opacity ${mobileOpen ? 'opacity-0' : ''}`} />
+            <span className={`h-0.5 w-full bg-current transition-transform ${mobileOpen ? '-rotate-45 -translate-y-2' : ''}`} />
+          </div>
+        </button>
+      </div>
+
+      {/* Mobile Menu */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="absolute top-full left-0 right-0 bg-obsidian border-b border-graphite md:hidden overflow-hidden"
           >
-            <span className="font-mono text-base" aria-hidden="true">
-              {mobileOpen ? '×' : '☰'}
-            </span>
-          </button>
-        </div>
-
-        <AnimatePresence>
-          {mobileOpen && (
-            <motion.div
-              id="mobile-nav-menu"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              className="px-4 pb-4 bg-obsidian/95 border-t border-off-white/10 overflow-hidden"
-            >
+            <nav className="flex flex-col">
               {navItems.map((item) => {
                 const active = isActiveItem(item.href)
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    aria-current={active ? 'page' : undefined}
-                    className={`block py-3 text-sm font-mono uppercase border-b border-off-white/10 last:border-b-0 transition-colors duration-200 active:text-signal-orange ${
-                      active ? 'text-signal-orange' : 'text-off-white/80 hover:text-signal-orange'
+                    className={`px-8 py-6 text-xs font-mono uppercase tracking-[0.2em] border-b border-graphite last:border-b-0 ${
+                      active ? 'bg-signal-orange text-obsidian font-bold' : 'text-concrete'
                     }`}
                     onClick={() => setMobileOpen(false)}
                   >
@@ -174,10 +153,17 @@ export default function Navigation() {
                   </Link>
                 )
               })}
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </nav>
+              <Link
+                href="/"
+                className="px-8 py-6 text-xs font-mono uppercase tracking-[0.2em] text-concrete border-b border-graphite"
+                onClick={() => setMobileOpen(false)}
+              >
+                HOME
+              </Link>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   )
 }

@@ -1,194 +1,126 @@
 'use client'
 
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 
 const socialLinks = [
   { name: 'GitHub', url: 'https://github.com/Aditya2008-Learner', handle: '@Aditya2008-Learner' },
   { name: 'LinkedIn', url: 'https://linkedin.com', handle: 'aditya' },
-  { name: 'Twitter', url: 'https://twitter.com', handle: '@aditya_dev' },
+  { name: 'X / Twitter', url: 'https://twitter.com', handle: '@aditya_dev' },
 ]
 
 export default function ContactPreview() {
   const [submitted, setSubmitted] = useState(false)
-  const [copied, setCopied] = useState(false)
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     setSubmitted(true)
   }
 
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText('contact@afterbuild.com')
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    } catch {
-      setCopied(false)
-    }
-  }
-
   return (
-    <section id="contact" data-section="contact" className="py-24 px-4 md:px-8 lg:px-16 bg-obsidian/50">
+    <section id="contact" className="py-32 px-4 md:px-8 lg:px-16 border-t border-graphite bg-obsidian relative overflow-hidden">
+      {/* Industrial background element */}
+      <div className="absolute top-0 right-0 p-8 font-mono text-[10px] text-concrete/20 pointer-events-none select-none hidden lg:block">
+        [ SYSTEM READY // WAITING FOR INPUT ]
+      </div>
+
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <h2 className="text-4xl md:text-5xl font-display uppercase tracking-wider mb-4">
-            <span className="text-off-white">GET IN</span>{' '}
-            <span className="text-signal-orange">TOUCH</span>
-          </h2>
-          <div className="mb-12 w-24 h-px bg-signal-orange" />
-        </motion.div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
+          
+          <div className="lg:col-span-5">
+            <span className="font-mono text-[10px] text-signal-orange tracking-widest uppercase block mb-8">
+              Transmission // Establish Connection
+            </span>
+            <h2 className="text-5xl md:text-7xl font-display font-bold uppercase tracking-tighter leading-[0.9] mb-12">
+              Get <br /> In <span className="text-signal-orange italic">Touch</span>.
+            </h2>
+            
+            <p className="text-xl font-body text-concrete leading-tight mb-12">
+              Interested in collaborating on experimental projects or inquiring about technical systems? 
+              Start a transmission below.
+            </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="max-w-2xl mx-auto"
-        >
-          {submitted ? (
-            <div className="text-center py-16 border-2 border-signal-orange/40 p-8" role="status" aria-live="polite">
-              <div className="text-5xl font-mono text-signal-orange mb-6" aria-hidden="true">✓</div>
-              <h3 className="text-3xl font-display uppercase mb-4 text-off-white">
-                Message Sent
-              </h3>
-              <p className="text-base text-off-white/70 font-body mb-8">
-                Thanks for reaching out. I&apos;ll get back to you shortly.
-              </p>
-              <button
-                type="button"
-                onClick={() => setSubmitted(false)}
-                className="px-6 py-3 text-xs font-mono uppercase border border-signal-orange text-signal-orange hover:bg-signal-orange hover:text-obsidian transition-colors"
-              >
-                Send another message
-              </button>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label htmlFor="contact-name" className="text-xs font-mono text-off-white/60 mb-2 block">
-                  NAME
-                </label>
-                <input
-                  type="text"
-                  id="contact-name"
-                  name="name"
-                  required
-                  className="w-full px-4 py-3 bg-obsidian border-2 border-off-white/10 rounded-none focus:border-signal-orange focus:outline-none transition-colors duration-200 font-body"
-                  placeholder="Your name"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="contact-email" className="text-xs font-mono text-off-white/60 mb-2 block">
-                  EMAIL
-                </label>
-                <input
-                  type="email"
-                  id="contact-email"
-                  name="email"
-                  required
-                  className="w-full px-4 py-3 bg-obsidian border-2 border-off-white/10 rounded-none focus:border-signal-orange focus:outline-none transition-colors duration-200 font-body"
-                  placeholder="your@email.com"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="contact-message" className="text-xs font-mono text-off-white/60 mb-2 block">
-                  MESSAGE
-                </label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  rows={5}
-                  required
-                  className="w-full px-4 py-3 bg-obsidian border-2 border-off-white/10 rounded-none focus:border-signal-orange focus:outline-none transition-colors duration-200 font-body resize-none"
-                  placeholder="What would you like to discuss?"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full py-4 text-base font-medium font-display uppercase tracking-wider text-obsidian bg-signal-orange rounded-none hover:bg-signal-orange/90 transition-colors duration-200"
-              >
-                SEND MESSAGE
-              </button>
-            </form>
-          )}
-        </motion.div>
-
-        {/* Social Links & Direct Contact */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-20 pt-12 border-t border-off-white/10"
-        >
-          <h3 className="text-2xl font-display uppercase tracking-wider mb-8 text-center">CONNECT</h3>
-
-          <div className="flex flex-col md:flex-row items-center justify-center gap-6 text-sm font-mono text-off-white/60">
-            <div className="text-center md:text-left">
-              <div className="text-xs font-mono text-grey mb-1">EMAIL (CLICK TO COPY)</div>
-              <div className="flex items-center gap-2 justify-center md:justify-start">
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="text-lg font-display text-off-white hover:text-signal-orange transition-colors"
-                >
-                  contact@afterbuild.com
-                </button>
-                <span aria-live="polite" className="min-w-[60px] text-left">
-                  <AnimatePresence>
-                    {copied && (
-                      <motion.span
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="text-xs font-mono text-signal-orange"
-                      >
-                        Copied!
-                      </motion.span>
-                    )}
-                  </AnimatePresence>
-                </span>
-              </div>
-            </div>
-
-            <div className="hidden md:block w-px h-8 bg-off-white/10" />
-
-            <div className="flex flex-wrap items-center justify-center gap-6">
-              {socialLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.url}
-                  className="text-off-white/60 hover:text-signal-orange transition-colors"
-                  target="_blank"
+            <div className="space-y-8">
+              {socialLinks.map(link => (
+                <a 
+                  key={link.name} 
+                  href={link.url} 
+                  target="_blank" 
                   rel="noopener noreferrer"
+                  className="group flex justify-between items-center border-b border-graphite pb-4 hover:border-signal-orange transition-colors"
                 >
-                  {link.name} • {link.handle}
+                  <span className="font-mono text-[10px] text-concrete group-hover:text-signal-orange transition-colors uppercase tracking-widest">{link.name}</span>
+                  <span className="font-mono text-sm text-bone group-hover:text-signal-orange transition-colors">{link.handle}</span>
                 </a>
               ))}
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mt-8 text-center sm:text-left text-sm font-mono text-off-white/40">
-            <div>
-              <div className="text-xs text-grey mb-1">LOCATION</div>
-              <div className="text-off-white/70 font-body">Everywhere the code flows</div>
-            </div>
-            <div className="hidden sm:block w-px h-8 bg-off-white/10" />
-            <div>
-              <div className="text-xs text-grey mb-1">RESPONSE TIME</div>
-              <div className="text-off-white/70 font-body">Within 24-48 hours</div>
-            </div>
+          <div className="lg:col-span-7 bg-graphite/5 border border-graphite p-8 md:p-12">
+            {submitted ? (
+              <motion.div 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="h-full flex flex-col items-center justify-center text-center py-20"
+              >
+                <div className="w-16 h-16 bg-signal-orange flex items-center justify-center text-obsidian text-3xl font-bold mb-8">
+                  ✓
+                </div>
+                <h3 className="text-3xl font-display font-bold uppercase mb-4 text-bone">Transmission Received</h3>
+                <p className="font-mono text-xs text-concrete uppercase tracking-widest">Awaiting system response...</p>
+                <button 
+                  onClick={() => setSubmitted(false)}
+                  className="mt-12 text-xs font-mono text-signal-orange hover:underline uppercase tracking-widest"
+                >
+                  Send another transmission
+                </button>
+              </motion.div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-12">
+                <div className="space-y-4">
+                  <label htmlFor="name" className="font-mono text-[10px] text-concrete tracking-widest uppercase">01 // Identity</label>
+                  <input 
+                    id="name"
+                    required
+                    type="text" 
+                    placeholder="Enter your name"
+                    className="w-full bg-transparent border-b border-graphite py-4 font-body text-xl text-bone focus:outline-none focus:border-signal-orange placeholder:text-concrete/30 transition-colors"
+                  />
+                </div>
+
+                <div className="space-y-4">
+                  <label htmlFor="email" className="font-mono text-[10px] text-concrete tracking-widest uppercase">02 // Protocol Address</label>
+                  <input 
+                    id="email"
+                    required
+                    type="email" 
+                    placeholder="Enter your email"
+                    className="w-full bg-transparent border-b border-graphite py-4 font-body text-xl text-bone focus:outline-none focus:border-signal-orange placeholder:text-concrete/30 transition-colors"
+                  />
+                </div>
+
+                <div className="space-y-4">
+                  <label htmlFor="message" className="font-mono text-[10px] text-concrete tracking-widest uppercase">03 // Data Payload</label>
+                  <textarea 
+                    id="message"
+                    required
+                    rows={4}
+                    placeholder="What are we building?"
+                    className="w-full bg-transparent border-b border-graphite py-4 font-body text-xl text-bone focus:outline-none focus:border-signal-orange placeholder:text-concrete/30 transition-colors resize-none"
+                  />
+                </div>
+
+                <button 
+                  type="submit"
+                  className="w-full py-6 bg-signal-orange text-obsidian font-display font-bold uppercase tracking-widest text-sm hover:invert transition-all active:scale-98"
+                >
+                  Initiate Transmission
+                </button>
+              </form>
+            )}
           </div>
-        </motion.div>
+
+        </div>
       </div>
     </section>
   )

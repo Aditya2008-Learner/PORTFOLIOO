@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
+import Image from 'next/image'
 import { ProjectMeta } from '@/lib/types'
 
 type FilterType = 'all' | 'published' | 'featured'
@@ -12,7 +13,7 @@ export default function ProjectGrid({ projects }: { projects: ProjectMeta[] }) {
 
   const filtered = projects.filter((project) => {
     if (filter === 'published') return project.status === 'published'
-    if (filter === 'featured') return Boolean(project.featured)
+    if (filter === 'featured') return project.status === 'published' && Boolean(project.featured)
     return true
   })
 
@@ -23,12 +24,12 @@ export default function ProjectGrid({ projects }: { projects: ProjectMeta[] }) {
   ]
 
   return (
-    <>
+    <div className="max-w-7xl mx-auto">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="flex flex-wrap gap-4 mb-16"
+        className="flex flex-wrap gap-px bg-graphite mb-24 border border-graphite"
         role="tablist"
         aria-label="Filter projects"
       >
@@ -39,10 +40,10 @@ export default function ProjectGrid({ projects }: { projects: ProjectMeta[] }) {
             role="tab"
             aria-selected={filter === option.value}
             onClick={() => setFilter(option.value)}
-            className={`px-6 py-2 text-sm font-mono uppercase tracking-wider transition-colors duration-200 project-filter-btn ${
+            className={`px-8 py-4 text-xs font-mono uppercase tracking-[0.2em] transition-colors duration-200 flex-1 min-w-fit ${
               filter === option.value
-                ? 'bg-signal-orange text-obsidian border-2 border-signal-orange'
-                : 'border-2 border-off-white/20 text-off-white/60 hover:border-signal-orange hover:text-signal-orange'
+                ? 'bg-signal-orange text-obsidian font-bold'
+                : 'bg-obsidian text-concrete hover:bg-graphite hover:text-bone'
             }`}
           >
             {option.label}
@@ -51,87 +52,86 @@ export default function ProjectGrid({ projects }: { projects: ProjectMeta[] }) {
       </motion.div>
 
       <AnimatePresence mode="popLayout">
-        {filtered.length === 0 ? (
-          <motion.p
-            key="empty"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="font-mono text-off-white/50"
-          >
-            No projects in this view.
-          </motion.p>
-        ) : (
-          <div
-            key="grid"
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-          >
-            {filtered.map((project, index) => (
-              <motion.div
-                key={project.slug}
-                layout
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.4, delay: index * 0.05 }}
-              >
-                <Link href={`/projects/${project.slug}`} className="group block h-full">
-                  <article className="border-2 border-off-white/10 p-6 h-full hover:border-signal-orange transition-colors rounded-none relative overflow-hidden">
-                    <span className="absolute -top-4 -right-2 text-7xl font-display font-bold text-off-white/5 select-none pointer-events-none" aria-hidden="true">
-                      0{index + 1}
+        <motion.div
+          key={filter}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.5 }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-graphite border border-graphite"
+        >
+          {filtered.map((project, index) => (
+            <motion.div
+              key={project.slug}
+              layout
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.4, delay: index * 0.05 }}
+              className="bg-obsidian group"
+            >
+              <Link href={`/projects/${project.slug}`} className="block p-8 h-full relative overflow-hidden">
+                <div className="flex justify-between items-start mb-12">
+                  <span className="font-display text-4xl text-graphite group-hover:text-signal-orange transition-colors">
+                    0{index + 1}
+                  </span>
+                  <div className="flex flex-col items-end gap-1">
+                    <span className="text-[10px] font-mono text-concrete uppercase tracking-widest">
+                      {project.period}
                     </span>
+                    {project.featured && (
+                      <span className="text-[8px] font-mono bg-signal-orange text-obsidian px-1 uppercase font-bold">
+                        Featured
+                      </span>
+                    )}
+                  </div>
+                </div>
 
-                    <div className="relative aspect-video mb-4 bg-off-white/5 overflow-hidden border border-off-white/5">
-                      {project.image ? (
-                        <img
-                          src={project.image}
-                          alt={project.title}
-                          className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-300"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center font-mono text-6xl text-signal-orange">
-                          {project.title.charAt(0)}
-                        </div>
-                      )}
+                <div className="relative aspect-[4/3] mb-8 bg-graphite/10 overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+                  {project.image ? (
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      className="object-cover group-hover:scale-110 transition-transform duration-700"
+                      sizes="(max-width: 768px) 100vw, 400px"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center font-display text-7xl text-graphite/20">
+                      {project.title.charAt(0)}
                     </div>
+                  )}
+                  <div className="absolute inset-0 border border-transparent group-hover:border-signal-orange/30 transition-colors pointer-events-none" />
+                </div>
 
-                    <div className="flex items-center gap-2 mb-3">
-                      {project.status === 'published' && (
-                        <span className="text-[10px] font-mono px-2 py-1 border border-signal-orange/30 text-signal-orange uppercase">
-                          Published
-                        </span>
-                      )}
-                      {project.featured && (
-                        <span className="text-[10px] font-mono px-2 py-1 bg-signal-orange/20 text-signal-orange uppercase">
-                          Featured
-                        </span>
-                      )}
-                      {project.status !== 'published' && (
-                        <span className="text-[10px] font-mono px-2 py-1 border border-off-white/20 text-off-white/40 uppercase">
-                          Draft
-                        </span>
-                      )}
-                    </div>
+                <h2 className="text-2xl font-display font-bold uppercase mb-4 group-hover:text-signal-orange transition-colors">
+                  {project.title}
+                </h2>
+                
+                <p className="text-concrete text-sm font-body line-clamp-3 mb-8 h-15">
+                  {project.description}
+                </p>
 
-                    <p className="text-xs font-mono text-off-white/40 mb-2">{project.period}</p>
-                    <h2 className="text-xl font-display uppercase mb-2 group-hover:text-signal-orange transition-colors">
-                      {project.title}
-                    </h2>
-                    <p className="text-sm text-off-white/60 mb-4 line-clamp-2">{project.description}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {project.tech.map((tech) => (
-                        <span key={tech} className="text-xs font-mono px-2 py-1 bg-signal-orange/10 text-signal-orange">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </article>
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-        )}
+                <div className="flex flex-wrap gap-2 mt-auto">
+                  {project.tech.slice(0, 3).map((tech) => (
+                    <span key={tech} className="text-[9px] font-mono px-2 py-0.5 border border-graphite text-concrete uppercase">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Industrial decorative line */}
+                <div className="absolute bottom-0 left-0 w-full h-1 bg-signal-orange transform translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+              </Link>
+            </motion.div>
+          ))}
+        </motion.div>
       </AnimatePresence>
-    </>
+
+      {filtered.length === 0 && (
+        <div className="py-24 text-center border border-graphite bg-obsidian">
+          <p className="font-mono text-concrete uppercase tracking-widest">No entries found in archive</p>
+        </div>
+      )}
+    </div>
   )
 }

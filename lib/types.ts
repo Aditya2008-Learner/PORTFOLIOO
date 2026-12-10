@@ -1,5 +1,3 @@
-import { ReactNode } from 'react'
-
 export interface Project {
   slug: string
   title: string
@@ -13,7 +11,14 @@ export interface Project {
   github?: string
   date: string
   body?: string
-  content?: ReactNode
+  overview?: string
+  problem?: string
+  approach?: string
+  architecture?: string
+  challenges?: string[]
+  results?: string
+  lessons?: string
+  screenshots?: string[]
 }
 
 export interface ProjectMeta {
@@ -28,30 +33,12 @@ export interface ProjectMeta {
   demo?: string
   github?: string
   date: string
-}
-
-export interface TimelineEvent {
-  date: string
-  title: string
-  description: string
-  type: 'project' | 'learning' | 'achievement' | 'milestone'
-  duration?: string
-}
-
-export interface ContactForm {
-  name: string
-  email: string
-  subject: string
-  message: string
-}
-
-export interface SocialLink {
-  name: string
-  url: string
-  icon: string
-}
-
-export interface NavigationItem {
-  label: string
-  href: string
+  overview?: string
+  problem?: string
+  approach?: string
+  architecture?: string
+  challenges?: string[]
+  results?: string
+  lessons?: string
+  screenshots?: string[]
 }

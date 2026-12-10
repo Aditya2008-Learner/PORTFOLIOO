@@ -10,158 +10,120 @@ if (typeof window !== 'undefined') {
 }
 
 export default function Hero() {
-  const heroRef = useRef<HTMLElement>(null)
-  const bgRef = useRef<HTMLDivElement>(null)
-  const nameRef = useRef<HTMLHeadingElement>(null)
+  const containerRef = useRef<HTMLElement>(null)
+  const titleRef = useRef<HTMLHeadingElement>(null)
+  const lineRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReducedMotion) return
-
     const ctx = gsap.context(() => {
-      // Parallax background animation on scroll
-      if (bgRef.current) {
-        gsap.to(bgRef.current, {
-          y: -120,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        })
-      }
-
-      // Kinetic typography entrance + scroll letter-spacing expansion
-      if (nameRef.current) {
-        const letters = Array.from(nameRef.current.querySelectorAll('.hero-letter'))
-
-        gsap.from(letters, {
-          y: 48,
-          opacity: 0,
-          rotateX: -35,
-          stagger: 0.05,
-          duration: 0.75,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        })
-
-        gsap.to(nameRef.current, {
-          letterSpacing: '0.12em',
-          y: -40,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 1,
-          },
-        })
-      }
-
-      // Ambient blob animations
-      gsap.to('.hero-blob-1', {
-        y: -25,
-        x: 20,
-        scale: 1.08,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-        duration: 5,
+      const tl = gsap.timeline({
+        defaults: { ease: 'expo.out', duration: 1.2 }
       })
 
-      gsap.to('.hero-blob-2', {
-        y: 25,
-        x: -20,
-        scale: 0.94,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-        duration: 6,
-        delay: 1,
+      // Reveal elements
+      tl.from('.hero-meta', {
+        opacity: 0,
+        y: 10,
+        stagger: 0.1,
+        delay: 0.2
       })
-    }, heroRef)
+      .from('.hero-title-line', {
+        yPercent: 105,
+        stagger: 0.1,
+      }, "-=0.8")
+      .from(lineRef.current, {
+        scaleX: 0,
+        transformOrigin: "left",
+        duration: 1.5
+      }, "-=1")
+      .from('.hero-cta', {
+        opacity: 0,
+        y: 20,
+      }, "-=1")
+
+      // Parallax on scroll
+      gsap.to('.hero-title-container', {
+        y: -100,
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true
+        }
+      })
+    }, containerRef)
 
     return () => ctx.revert()
   }, [])
 
-  const name = 'ADITYA'
-
   return (
     <section
-      ref={heroRef}
-      id="home"
-      data-section="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16"
+      ref={containerRef}
+      className="relative min-h-screen flex flex-col justify-center px-4 md:px-8 lg:px-16 pt-24 overflow-hidden border-b border-graphite"
     >
-      {/* Parallax Background */}
-      <div ref={bgRef} className="absolute inset-0 pointer-events-none will-change-transform">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-obsidian/30 via-obsidian/10 to-transparent" />
-        <div className="hero-blob-1 absolute -top-1/3 -right-1/4 w-96 h-96 bg-signal-orange/20 rounded-full filter blur-3xl" />
-        <div className="hero-blob-2 absolute -bottom-1/3 -left-1/4 w-96 h-96 bg-signal-orange/10 rounded-full filter blur-3xl" />
-      </div>
-
-      {/* Kinetic Typography */}
-      <div className="relative z-10 text-center px-4 max-w-5xl mx-auto">
-        <p className="mb-4 text-grey text-xs md:text-sm font-mono tracking-[0.25em] uppercase">
-          HELLO. I AM
-        </p>
-
-        <h1
-          ref={nameRef}
-          className="mb-6 text-6xl sm:text-8xl md:text-9xl lg:text-[10rem] font-display font-bold text-off-white tracking-tight leading-none select-none"
-          aria-label={name}
-        >
-          {name.split('').map((letter, index) => (
-            <span
-              key={index}
-              aria-hidden="true"
-              className="hero-letter inline-block will-change-transform"
-            >
-              {letter}
+      {/* Background decoration */}
+      <div className="absolute top-0 right-0 w-1/3 h-full border-l border-graphite/30 -z-10 hidden lg:block" />
+      
+      <div className="max-w-7xl w-full mx-auto">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+          <div className="hero-meta flex items-center gap-3">
+            <span className="w-2 h-2 bg-signal-orange" />
+            <span className="font-mono text-[10px] tracking-[0.2em] text-concrete uppercase">
+              Available for industrial scale projects
             </span>
-          ))}
-        </h1>
+          </div>
+          <div className="hero-meta font-mono text-[10px] tracking-[0.2em] text-concrete uppercase">
+            2025 // EDITION.01
+          </div>
+        </div>
 
-        <p className="text-base sm:text-xl md:text-2xl text-off-white/75 font-mono tracking-wider">
-          DEVELOPER • CRAFTSMAN • THINKER
-        </p>
+        <div className="relative mb-12 hero-title-container">
+          <h1 ref={titleRef} className="font-display font-bold leading-[0.85] tracking-tighter text-[15vw] lg:text-[12vw] uppercase">
+            <div className="overflow-hidden block">
+              <span className="hero-title-line block">Aditya</span>
+            </div>
+            <div className="overflow-hidden block text-signal-orange">
+              <span className="hero-title-line block">Builder</span>
+            </div>
+          </h1>
+        </div>
 
-        <p className="mt-8 max-w-md mx-auto text-sm md:text-base text-off-white/60 font-body leading-relaxed">
-          Building experimental digital experiences where brutalist design meets modern
-          performance. This is my craft, documented and evolving.
-        </p>
+        <div ref={lineRef} className="h-px w-full bg-graphite mb-12" />
 
-        {/* CTAs */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-6">
-          <Link
-            href="#projects"
-            className="group px-8 py-4 text-sm font-medium font-display uppercase tracking-wider text-obsidian bg-signal-orange hover:bg-signal-orange/90 transition-all duration-200 inline-flex items-center gap-2"
-          >
-            EXPLORE WORK
-            <span className="inline-block transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">
-              →
-            </span>
-          </Link>
+        <div className="flex flex-col lg:flex-row justify-between items-start gap-12">
+          <div className="hero-cta lg:max-w-xl">
+            <p className="text-xl md:text-2xl font-body text-bone leading-tight mb-8">
+              Independent experimental developer creating brutalist digital interfaces. 
+              Bridging the gap between raw hardware and editorial software.
+            </p>
+            
+            <div className="flex flex-wrap gap-4">
+              <Link
+                href="/projects"
+                className="px-8 py-4 bg-signal-orange text-obsidian font-display font-bold uppercase text-sm hover:invert transition-colors"
+              >
+                Project Archive
+              </Link>
+              <Link
+                href="#contact"
+                className="px-8 py-4 border border-graphite text-bone font-mono uppercase text-sm hover:border-signal-orange transition-colors"
+              >
+                Inquiry
+              </Link>
+            </div>
+          </div>
 
-          <Link
-            href="#about"
-            className="px-6 py-4 text-sm font-mono uppercase tracking-wider text-off-white/70 border border-off-white/20 hover:border-signal-orange hover:text-signal-orange transition-colors duration-200"
-          >
-            ABOUT ME
-          </Link>
+          <div className="hero-cta font-mono text-[10px] text-concrete uppercase space-y-2 lg:text-right border-l lg:border-l-0 lg:border-r border-graphite pl-4 lg:pl-0 lg:pr-4">
+            <div>Core Focus: Performance // Systems // Motion</div>
+            <div>Status: System logic established</div>
+            <div>Location: 28.6139° N, 77.2090° E</div>
+          </div>
         </div>
       </div>
 
-      {/* Scroll Indicator */}
-      <div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center pointer-events-none"
-        aria-hidden="true"
-      >
-        <span className="text-[10px] text-off-white/40 font-mono mb-2 tracking-widest">SCROLL</span>
-        <div className="w-px h-10 bg-signal-orange/50" />
-        <span className="mt-2 text-[10px] text-off-white/40 font-mono tracking-widest">DOWN</span>
+      {/* Industrial aesthetic element */}
+      <div className="absolute bottom-16 right-16 font-mono text-[8rem] text-concrete/5 font-bold pointer-events-none select-none hidden lg:block">
+        BUILD
       </div>
     </section>
   )

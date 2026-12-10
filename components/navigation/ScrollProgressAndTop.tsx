@@ -43,7 +43,7 @@ export default function ScrollProgressAndTop() {
     <>
       {/* Global Scroll Progress Indicator */}
       <div
-        className="fixed top-0 left-0 w-full h-1 bg-signal-orange/15 z-[60] pointer-events-none"
+        className="fixed top-0 left-0 h-px bg-graphite z-[60] pointer-events-none"
         aria-hidden="true"
       >
         <div
@@ -58,7 +58,7 @@ export default function ScrollProgressAndTop() {
           <motion.button
             type="button"
             onClick={scrollToTop}
-            className="fixed bottom-6 right-6 md:bottom-8 md:right-8 w-12 h-12 bg-signal-orange text-obsidian border-2 border-obsidian font-mono text-base font-bold shadow-lg shadow-signal-orange/20 hover:bg-off-white transition-colors duration-200 z-40 flex items-center justify-center"
+            className="fixed bottom-6 md:bottom-8 right-6 md:right-8 w-12 h-12 bg-signal-orange text-obsidian border-2 border-obsidian font-mono text-base font-bold shadow-lg shadow-signal-orange/20 hover:bg-off-white transition-colors duration-200 z-40 flex items-center justify-center"
             initial={{ opacity: 0, scale: 0.8, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 12 }}

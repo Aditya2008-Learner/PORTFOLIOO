@@ -4,169 +4,116 @@ import { useRef, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ProjectMeta } from '@/lib/types'
 
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger)
+}
+
 export default function ProjectsPreview({ projects }: { projects: ProjectMeta[] }) {
-  const galleryRef = useRef<HTMLDivElement>(null)
+  const sectionRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReducedMotion || !galleryRef.current) return
+    const ctx = gsap.context(() => {
+      const items = gsap.utils.toArray('.project-item')
+      
+      items.forEach((item: any) => {
+        const image = item.querySelector('.project-image-container')
+        const content = item.querySelector('.project-content')
+        const number = item.querySelector('.project-number')
 
-    const cards = Array.from(galleryRef.current.querySelectorAll<HTMLElement>('.project-card'))
-    const cleanups: Array<() => void> = []
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: item,
+            start: 'top 80%',
+            end: 'bottom 20%',
+            toggleActions: 'play none none reverse'
+          }
+        })
 
-    cards.forEach((card) => {
-      const thumb = card.querySelector<HTMLElement>('.project-thumb')
-      const arrow = card.querySelector<HTMLElement>('.project-arrow')
-
-      const onEnter = () => {
-        gsap.to(card, { y: -6, duration: 0.25, ease: 'power2.out' })
-        if (thumb) gsap.to(thumb, { scale: 1.04, duration: 0.35, ease: 'power2.out' })
-        if (arrow) gsap.to(arrow, { x: 6, duration: 0.25, ease: 'power2.out' })
-      }
-
-      const onLeave = () => {
-        gsap.to(card, { y: 0, duration: 0.25, ease: 'power2.out' })
-        if (thumb) gsap.to(thumb, { scale: 1, duration: 0.35, ease: 'power2.out' })
-        if (arrow) gsap.to(arrow, { x: 0, duration: 0.25, ease: 'power2.out' })
-      }
-
-      card.addEventListener('mouseenter', onEnter)
-      card.addEventListener('mouseleave', onLeave)
-      cleanups.push(() => {
-        card.removeEventListener('mouseenter', onEnter)
-        card.removeEventListener('mouseleave', onLeave)
+        tl.from(number, { opacity: 0, x: -20, duration: 0.8 })
+          .from(image, { clipPath: 'inset(0 100% 0 0)', duration: 1.2, ease: 'expo.inOut' }, '-=0.6')
+          .from(content, { opacity: 0, y: 30, duration: 0.8 }, '-=0.8')
       })
-    })
+    }, sectionRef)
 
-    return () => {
-      cleanups.forEach((fn) => fn())
-    }
+    return () => ctx.revert()
   }, [projects])
 
-  const scrollGallery = (direction: -1 | 1) => {
-    if (!galleryRef.current) return
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const target = galleryRef.current.scrollLeft + direction * 380
-
-    if (prefersReducedMotion) {
-      galleryRef.current.scrollLeft = target
-      return
-    }
-
-    gsap.to(galleryRef.current, {
-      scrollLeft: target,
-      duration: 0.6,
-      ease: 'power3.out',
-    })
-  }
-
   return (
-    <section id="projects" data-section="projects" className="py-24 px-4 md:px-8 lg:px-16">
+    <section ref={sectionRef} id="projects" className="py-32 px-4 md:px-8 lg:px-16 bg-obsidian">
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-          <div>
-            <h2 className="text-4xl md:text-5xl font-display uppercase tracking-wider mb-4">
-              Selected <span className="text-signal-orange">projects</span>
-            </h2>
-            <div className="w-24 h-px bg-signal-orange" />
-          </div>
-
-          {projects.length > 1 && (
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => scrollGallery(-1)}
-                className="scroll-btn w-10 h-10 border border-off-white/20 text-off-white font-mono hover:border-signal-orange hover:text-signal-orange"
-                aria-label="Scroll projects left"
-              >
-                ←
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollGallery(1)}
-                className="scroll-btn w-10 h-10 border border-off-white/20 text-off-white font-mono hover:border-signal-orange hover:text-signal-orange"
-                aria-label="Scroll projects right"
-              >
-                →
-              </button>
-            </div>
-          )}
+        <div className="flex items-baseline justify-between border-b border-graphite pb-8 mb-24">
+          <h2 className="text-5xl md:text-7xl font-display font-bold uppercase tracking-tighter">
+            Selected <span className="text-signal-orange">Work</span>
+          </h2>
+          <span className="font-mono text-[10px] text-concrete hidden md:block">
+            ARCHIVE // 001 — 00{projects.length}
+          </span>
         </div>
 
-        {projects.length === 0 ? (
-          <p className="font-mono text-off-white/50">Published projects will appear here.</p>
-        ) : (
-          <div
-            ref={galleryRef}
-            className="flex gap-6 overflow-x-auto pb-6 hide-scrollbar scroll-snap-container touch-scroll"
-            tabIndex={0}
-            role="region"
-            aria-label="Selected projects gallery"
-          >
-            {projects.map((project) => (
-              <Link
-                key={project.slug}
-                href={`/projects/${project.slug}`}
-                className="group flex-shrink-0 w-[85vw] sm:w-80 md:w-96 scroll-snap-item"
-              >
-                <article className="project-card relative border-2 border-off-white/10 bg-obsidian p-6 h-full hover:border-signal-orange transition-colors rounded-none">
-                  {/* Project Image or Placeholder */}
-                  <div className="relative aspect-video mb-4 overflow-hidden bg-off-white/5">
+        <div className="space-y-40">
+          {projects.map((project, index) => (
+            <div key={project.slug} className="project-item group">
+              <Link href={`/projects/${project.slug}`} className="block relative">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                  {/* Project Number */}
+                  <div className="lg:col-span-1">
+                    <span className="project-number block font-display text-4xl text-graphite group-hover:text-signal-orange transition-colors">
+                      0{index + 1}
+                    </span>
+                  </div>
+
+                  {/* Project Content */}
+                  <div className="project-content lg:col-span-4 order-2 lg:order-none">
+                    <div className="flex gap-2 mb-4">
+                      {project.tech.slice(0, 2).map(t => (
+                        <span key={t} className="text-[10px] font-mono text-concrete border border-graphite px-2 py-0.5 uppercase">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                    <h3 className="text-3xl md:text-4xl font-display font-bold uppercase mb-6 group-hover:text-signal-orange transition-colors">
+                      {project.title}
+                    </h3>
+                    <p className="text-concrete text-sm font-body leading-relaxed mb-8 max-w-sm">
+                      {project.description}
+                    </p>
+                    <div className="inline-flex items-center gap-4 text-xs font-mono text-bone group-hover:gap-6 transition-all">
+                      VIEW CASE STUDY <span className="text-signal-orange">→</span>
+                    </div>
+                  </div>
+
+                  {/* Project Image */}
+                  <div className="lg:col-span-7 project-image-container relative aspect-[16/10] overflow-hidden border border-graphite bg-graphite/20">
                     {project.image ? (
                       <Image
                         src={project.image}
                         alt={project.title}
                         fill
-                        className="project-thumb object-cover"
-                        sizes="(max-width: 768px) 85vw, 384px"
+                        className="object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
+                        sizes="(max-width: 1024px) 100vw, 800px"
                       />
                     ) : (
-                      <div className="project-thumb w-full h-full flex items-center justify-center font-mono text-4xl text-signal-orange">
+                      <div className="w-full h-full flex items-center justify-center font-display text-8xl text-obsidian select-none">
                         {project.title.charAt(0)}
                       </div>
                     )}
+                    <div className="absolute inset-0 bg-obsidian/20 group-hover:bg-transparent transition-colors duration-500" />
                   </div>
-
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <p className="text-xs font-mono text-grey">{project.period}</p>
-                    <span className="project-arrow font-mono text-sm text-signal-orange" aria-hidden="true">
-                      →
-                    </span>
-                  </div>
-
-                  <h3 className="text-xl font-display uppercase mb-2 group-hover:text-signal-orange transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-sm text-off-white/60 mb-4 font-body line-clamp-2">
-                    {project.description}
-                  </p>
-
-                  {project.tech.length > 0 && (
-                    <div className="flex flex-wrap gap-2">
-                      {project.tech.slice(0, 3).map((tech) => (
-                        <span
-                          key={tech}
-                          className="text-xs font-mono px-2 py-1 bg-signal-orange/10 text-signal-orange"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </article>
+                </div>
               </Link>
-            ))}
-          </div>
-        )}
+            </div>
+          ))}
+        </div>
 
-        <div className="mt-8">
+        <div className="mt-32 pt-16 border-t border-graphite text-center">
           <Link
             href="/projects"
-            className="inline-block px-8 py-4 text-sm font-display uppercase border-2 border-signal-orange text-signal-orange hover:bg-signal-orange hover:text-obsidian transition-colors"
+            className="group inline-flex items-center gap-8 text-2xl md:text-4xl font-display font-bold uppercase hover:text-signal-orange transition-colors"
           >
-            View all projects
+            Explore Full Archive <span className="text-signal-orange group-hover:translate-x-4 transition-transform">→</span>
           </Link>
         </div>
       </div>

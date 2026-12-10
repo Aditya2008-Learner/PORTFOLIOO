@@ -6,6 +6,7 @@
 html {
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
+  background-color: #0B0B0A;
 }
 
 /* Body Styles */
@@ -14,6 +15,21 @@ body {
   color: #F1EFE9;
   overflow-x: hidden;
   font-family: var(--font-inter), 'Inter', sans-serif;
+}
+
+/* Subtle Film Grain */
+.bg-grain {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  right: -50%;
+  bottom: -50%;
+  width: 200%;
+  height: 200vh;
+  background: transparent url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noiseFilter)" opacity="0.035"/></svg>') repeat;
+  pointer-events: none;
+  z-index: 999;
+  animation: grain 8s steps(10) infinite;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -73,52 +89,56 @@ body {
   select {
     cursor: auto;
   }
-}
-
-/* Press Feedback for Scroll Buttons - Tactile response */
-@media (hover: hover) and (pointer: fine) {
-  .scroll-btn {
-    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), border-color 150ms ease, color 150ms ease;
-  }
-  .scroll-btn:active {
-    transform: scale(0.97);
+  .bg-grain {
+    display: none;
   }
 }
 
-/* Press Feedback for Project Filter Buttons */
-@media (hover: hover) and (pointer: fine) {
-  .project-filter-btn {
-    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
-  .project-filter-btn:active {
-    transform: scale(0.97);
-  }
+/* Brutalist Color Tokens */
+.bg-obsidian { background-color: #0B0B0A; }
+.text-obsidian { color: #0B0B0A; }
+
+.bg-bone { background-color: #F1EFE9; }
+.text-bone { color: #F1EFE9; }
+.bg-off-white { background-color: #F1EFE9; }
+.text-off-white { color: #F1EFE9; }
+
+.bg-signal-orange { background-color: #FF5A1F; }
+.text-signal-orange { color: #FF5A1F; }
+
+.bg-concrete-grey { background-color: #77746F; }
+.bg-concrete { background-color: #77746F; }
+.text-concrete-grey { color: #77746F; }
+.text-concrete { color: #77746F; }
+.border-concrete { border-color: #77746F; }
+
+.bg-graphite { background-color: #242321; }
+.text-graphite { color: #242321; }
+.border-graphite { border-color: #242321; }
+
+/* Hard Dividers - Industrial aesthetic */
+.border-brutal {
+  border-color: #242321;
 }
 
-/* Scroll Progress Bar Entrance Animation */
-@starting-style {
-  .scroll-progress-bar {
-    transform: scaleX(0);
-  }
+/* Hard Edge Utility */
+.hard-edge {
+  border-radius: 0;
 }
 
 /* Scrollbar Styles */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 4px;
+  height: 4px;
 }
 ::-webkit-scrollbar-track {
   background: #0B0B0A;
 }
 ::-webkit-scrollbar-thumb {
-  background: #FF5A1F;
-  border-radius: 4px;
+  background: #242321;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #FF7A45;
-}
-::-webkit-scrollbar-corner {
-  background: #0B0B0A;
+  background: #FF5A1F;
 }
 
 /* Hide scrollbar utility */
@@ -133,33 +153,37 @@ body {
 /* Focus Styles */
 :focus-visible {
   outline: 2px solid #FF5A1F;
-  outline-offset: 3px;
+  outline-offset: -2px;
 }
 
-/* Mobile Breakpoints */
-@media (max-width: 768px) {
-  body {
-    cursor: auto;
-  }
-}
-
-/* Line Clamp */
-.line-clamp-2 {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+/* Text Mask Reveal Animation */
+.text-mask-reveal {
   overflow: hidden;
+  display: inline-block;
+  vertical-align: bottom;
 }
 
-/* Scroll Snap Support */
-.scroll-snap-container {
-  scroll-snap-type: x mandatory;
-}
-.scroll-snap-item {
-  scroll-snap-align: start;
+.text-mask-reveal > span {
+  display: inline-block;
+  transform: translateY(110%);
 }
 
-/* Touch Action for Better Scroll */
-.touch-scroll {
-  touch-action: pan-x;
+.text-mask-reveal:hover > span {
+  transform: translateY(0);
+}
+
+.text-mask-reveal span {
+  transition: transform 0.3s ease-out;
+}
+
+/* Selection Styles */
+::selection {
+  background: #FF5A1F;
+  color: #0B0B0A;
+}
+
+/* Keyframes for grain animation */
+@keyframes grain {
+  0%, 100% { opacity: 0.035; }
+  10%, 30%, 50%, 70%, 90% { opacity: 0.04; }
 }

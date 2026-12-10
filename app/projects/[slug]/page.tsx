@@ -29,12 +29,18 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const content = renderMarkdown(project.body || '')
 
   return (
-    <div className="min-h-screen bg-obsidian text-off-white">
-      <article className="max-w-3xl mx-auto px-4 md:px-8 py-28">
+    <div className="min-h-screen bg-obsidian text-bone">
+      <article className="max-w-5xl mx-auto px-4 md:px-8 py-20">
         <ProjectAnimations project={project} />
 
         <div 
-          className="space-y-6 text-off-white/80 leading-relaxed [&_h2]:font-display [&_h2]:uppercase [&_h2]:text-2xl [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:text-off-white [&_a]:text-signal-orange [&_a]:hover:underline"
+          className="space-y-8 text-bone/80 leading-relaxed font-body 
+          [&_h2]:font-display [&_h2]:uppercase [&_h2]:text-3xl [&_h2]:mt-16 [&_h2]:mb-6 [&_h2]:text-bone [&_h2]:font-bold
+          [&_a]:text-signal-orange [&_a]:hover:underline
+          [&_p]:max-w-3xl [&_p]:text-lg
+          [&_strong]:text-bone [&_strong]:font-bold
+          [&_code]:font-mono [&_code]:text-sm [&_code]:bg-graphite/30 [&_code]:px-1
+          [&_pre]:bg-graphite/20 [&_pre]:p-6 [&_pre]:rounded-none [&_pre]:overflow-x-auto [&_pre]:my-8"
           dangerouslySetInnerHTML={{ __html: content }} 
         />
       </article>

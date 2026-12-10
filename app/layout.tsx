@@ -73,7 +73,8 @@ export default function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
       <head />
-      <body className="min-h-screen bg-obsidian text-off-white font-body transition-colors duration-300 overflow-x-hidden">
+      <body className="min-h-screen bg-obsidian text-bone font-body transition-colors duration-300 overflow-x-hidden selection:bg-signal-orange selection:text-obsidian relative">
+        <div className="bg-grain" aria-hidden="true" />
         <Link href="#main-content" className="skip-to-content">
           Skip to content
         </Link>

@@ -6,9 +6,5 @@ export const metadata = {
 }
 
 export default function ContactPage() {
-  return (
-    <div className="min-h-screen bg-obsidian text-off-white">
-      <ContactForm />
-    </div>
-  )
+  return <ContactForm />
 }

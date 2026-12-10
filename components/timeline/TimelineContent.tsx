@@ -1,122 +1,111 @@
 'use client'
 
+import { useRef, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { gsap } from 'gsap'
-import { useRef, useEffect } from 'react'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { timelineEvents } from '@/lib/timeline'
 
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger)
+}
+
 export default function TimelineContent() {
-  const carouselRef = useRef<HTMLDivElement>(null)
+  const containerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const el = carouselRef.current
-    if (!el) return
+    const ctx = gsap.context(() => {
+      gsap.from('.timeline-row', {
+        opacity: 0,
+        y: 20,
+        stagger: 0.08,
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top 85%',
+          toggleActions: 'play none none reverse'
+        }
+      })
+    }, containerRef)
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReducedMotion) return
-
-    let isDown = false
-    let startX = 0
-    let scrollLeft = 0
-    let velocity = 0
-    let lastX = 0
-
-    const onPointerDown = (e: PointerEvent) => {
-      isDown = true
-      startX = e.pageX - el.offsetLeft
-      lastX = e.pageX
-      scrollLeft = el.scrollLeft
-      velocity = 0
-      gsap.killTweensOf(el)
-    }
-
-    const onPointerMove = (e: PointerEvent) => {
-      if (!isDown) return
-      e.preventDefault()
-      const x = e.pageX - el.offsetLeft
-      const walk = (x - startX) * 1.2
-      velocity = e.pageX - lastX
-      lastX = e.pageX
-      el.scrollLeft = scrollLeft - walk
-    }
-
-    const onPointerUp = () => {
-      if (!isDown) return
-      isDown = false
-      if (Math.abs(velocity) > 1) {
-        gsap.to(el, {
-          scrollLeft: el.scrollLeft - velocity * 10,
-          duration: 0.7,
-          ease: 'power3.out',
-        })
-      }
-    }
-
-    el.addEventListener('pointerdown', onPointerDown)
-    window.addEventListener('pointermove', onPointerMove)
-    window.addEventListener('pointerup', onPointerUp)
-
-    return () => {
-      el.removeEventListener('pointerdown', onPointerDown)
-      window.removeEventListener('pointermove', onPointerMove)
-      window.removeEventListener('pointerup', onPointerUp)
-      gsap.killTweensOf(el)
-    }
+    return () => ctx.revert()
   }, [])
 
+  const getTypeColor = (type: string) => {
+    switch (type) {
+      case 'project':
+        return 'text-signal-orange'
+      case 'learning':
+        return 'text-bone'
+      case 'achievement':
+        return 'text-concrete'
+      case 'milestone':
+        return 'text-signal-orange'
+      default:
+        return 'text-concrete'
+    }
+  }
+
   return (
-    <div className="min-h-screen bg-obsidian text-off-white">
-      <section className="py-32 px-4 md:px-8 lg:px-16">
+    <div className="min-h-screen bg-obsidian text-bone" ref={containerRef}>
+      <div className="py-32 px-4 md:px-8 lg:px-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-graphite pb-8 mb-16 gap-4">
             <div>
-              <h1 className="text-6xl md:text-7xl lg:text-8xl font-display uppercase tracking-tight mb-12">
-                <span className="text-off-white">DEVELOPMENT</span>{' '}
-                <span className="text-signal-orange">TIMELINE</span>
-              </h1>
+              <span className="font-mono text-[10px] text-signal-orange tracking-widest uppercase block mb-2">
+                Log // Iteration history
+              </span>
+              <h2 className="text-8xl md:text-9xl font-display font-bold uppercase tracking-tighter text-bone">
+                Timeline
+              </h2>
             </div>
+            <span className="font-mono text-xs text-concrete">
+              TOTAL NODES: {timelineEvents.length}
+            </span>
           </div>
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="max-w-4xl mx-auto"
+          transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-4xl"
         >
-          <div className="relative">
-            <div className="absolute left-8 top-0 bottom-0 w-px bg-signal-orange/20" aria-hidden="true" />
+          <div className="border-l border-graphite ml-4 md:ml-32">
+            {timelineEvents.map((event, index) => (
+              <motion.article
+                key={`${event.year}-${index}`}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.08 }}
+                className="timeline-row relative pl-8 md:pl-16 pb-16 last:pb-0 group"
+              >
+                {/* Node indicator */}
+                <div className="absolute -left-1 top-1.5 w-3 h-3 bg-obsidian border-2 border-concrete group-hover:border-signal-orange group-hover:bg-signal-orange transition-colors" />
+                
+                <div className="flex flex-col md:flex-row md:items-baseline gap-4 md:gap-12 mb-2">
+                  <span className="font-mono text-sm text-signal-orange font-bold">
+                    [{event.year}]
+                  </span>
+                  <h3 className="text-2xl font-display font-bold uppercase text-bone group-hover:text-signal-orange transition-colors">
+                    {event.title}
+                  </h3>
+                  <span className={`font-mono text-[10px] ${getTypeColor(event.type)} border border-graphite px-2 py-0.5 uppercase w-fit`}>
+                    {event.type}
+                  </span>
+                </div>
 
-            <div className="space-y-24">
-              {timelineEvents.map((event, index) => (
-                <motion.article
-                  key={`${event.year}-${event.title}`}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.4, delay: index * 0.08 }}
-                  className="relative flex items-start gap-8"
-                >
-                  <div className="flex-shrink-0">
-                    <div className="w-20 h-20 bg-signal-orange text-obsidian rounded-full flex items-center justify-center font-mono text-sm font-bold">
-                      {event.year}
-                    </div>
-                  </div>
-
-                  <div className="flex-1 max-w-2xl">
-                    <h2 className="text-2xl font-display uppercase mb-2">{event.title}</h2>
-                    <p className="text-base text-off-white/70 font-body leading-relaxed">{event.description}</p>
-                    <div className="mt-4 text-xs font-mono text-signal-orange">{event.type.charAt(0).toUpperCase() + event.type.slice(1)}</div>
-                  </div>
-                </motion.article>
-              ))}
-            </div>
+                <p className="text-concrete text-sm font-body max-w-2xl leading-relaxed md:ml-24">
+                  {event.description}
+                </p>
+              </motion.article>
+            ))}
           </div>
         </motion.div>
-      </section>
+      </div>
     </div>
   )
 }
