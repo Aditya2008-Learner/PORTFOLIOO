@@ -25,6 +25,7 @@ export default function ProjectGrid({ projects }: { projects: ProjectMeta[] }) {
 
   return (
     <div className="max-w-7xl mx-auto">
+      {/* Filter Tabs */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -51,6 +52,7 @@ export default function ProjectGrid({ projects }: { projects: ProjectMeta[] }) {
         ))}
       </motion.div>
 
+      {/* Project Grid with AnimatePresence */}
       <AnimatePresence mode="popLayout">
         <motion.div
           key={filter}
@@ -69,9 +71,13 @@ export default function ProjectGrid({ projects }: { projects: ProjectMeta[] }) {
               transition={{ duration: 0.4, delay: index * 0.05 }}
               className="bg-obsidian group"
             >
-              <Link href={`/projects/${project.slug}`} className="block p-8 h-full relative overflow-hidden">
-                <div className="flex justify-between items-start mb-12">
-                  <span className="font-display text-4xl text-graphite group-hover:text-signal-orange transition-colors">
+              <Link 
+                href={`/projects/${project.slug}`} 
+                className="block p-8 h-full relative overflow-hidden"
+              >
+                {/* Project Header */}
+                <div className="flex justify-between items-start mb-8">
+                  <span className="font-display text-3xl text-graphite group-hover:text-signal-orange transition-colors">
                     0{index + 1}
                   </span>
                   <div className="flex flex-col items-end gap-1">
@@ -86,6 +92,7 @@ export default function ProjectGrid({ projects }: { projects: ProjectMeta[] }) {
                   </div>
                 </div>
 
+                {/* Project Image */}
                 <div className="relative aspect-[4/3] mb-8 bg-graphite/10 overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
                   {project.image ? (
                     <Image
@@ -96,30 +103,36 @@ export default function ProjectGrid({ projects }: { projects: ProjectMeta[] }) {
                       sizes="(max-width: 768px) 100vw, 400px"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center font-display text-7xl text-graphite/20">
+                    <div className="w-full h-full flex items-center justify-center font-display text-7xl text-obsidian select-none">
                       {project.title.charAt(0)}
                     </div>
                   )}
                   <div className="absolute inset-0 border border-transparent group-hover:border-signal-orange/30 transition-colors pointer-events-none" />
                 </div>
 
+                {/* Project Title */}
                 <h2 className="text-2xl font-display font-bold uppercase mb-4 group-hover:text-signal-orange transition-colors">
                   {project.title}
                 </h2>
                 
+                {/* Project Description */}
                 <p className="text-concrete text-sm font-body line-clamp-3 mb-8 h-15">
                   {project.description}
                 </p>
 
+                {/* Technology Tags */}
                 <div className="flex flex-wrap gap-2 mt-auto">
                   {project.tech.slice(0, 3).map((tech) => (
-                    <span key={tech} className="text-[9px] font-mono px-2 py-0.5 border border-graphite text-concrete uppercase">
+                    <span 
+                      key={tech} 
+                      className="text-[9px] font-mono px-2 py-0.5 border border-graphite text-concrete uppercase"
+                    >
                       {tech}
                     </span>
                   ))}
                 </div>
 
-                {/* Industrial decorative line */}
+                {/* Hover State - Industrial decorative line */}
                 <div className="absolute bottom-0 left-0 w-full h-1 bg-signal-orange transform translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
               </Link>
             </motion.div>
@@ -127,6 +140,7 @@ export default function ProjectGrid({ projects }: { projects: ProjectMeta[] }) {
         </motion.div>
       </AnimatePresence>
 
+      {/* Empty State */}
       {filtered.length === 0 && (
         <div className="py-24 text-center border border-graphite bg-obsidian">
           <p className="font-mono text-concrete uppercase tracking-widest">No entries found in archive</p>

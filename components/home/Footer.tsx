@@ -34,8 +34,6 @@ export default function Footer() {
             <div className="font-mono text-[10px] text-concrete uppercase tracking-widest mb-4">Network</div>
             <div className="flex flex-col space-y-2">
               <a href="https://github.com/Aditya2008-Learner" target="_blank" rel="noopener noreferrer" className="font-mono text-xs text-bone hover:text-signal-orange transition-colors">GitHub</a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="font-mono text-xs text-bone hover:text-signal-orange transition-colors">LinkedIn</a>
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="font-mono text-xs text-bone hover:text-signal-orange transition-colors">X / Twitter</a>
             </div>
           </div>
 

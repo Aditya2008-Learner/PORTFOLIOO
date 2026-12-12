@@ -7,13 +7,12 @@ export default function CustomCursor() {
   const [enabled, setEnabled] = useState(false)
   const [visible, setVisible] = useState(false)
   const [hovering, setHovering] = useState(false)
-
-  const rawX = useMotionValue(-100)
-  const rawY = useMotionValue(-100)
+  const mouseX = useMotionValue(-100)
+  const mouseY = useMotionValue(-100)
 
   const springConfig = { damping: 28, stiffness: 320, mass: 0.4 }
-  const cursorX = useSpring(rawX, springConfig)
-  const cursorY = useSpring(rawY, springConfig)
+  const cursorX = useSpring(mouseX, springConfig)
+  const cursorY = useSpring(mouseY, springConfig)
 
   useEffect(() => {
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
@@ -27,8 +26,8 @@ export default function CustomCursor() {
     setEnabled(true)
 
     const handleMouseMove = (e: MouseEvent) => {
-      rawX.set(e.clientX)
-      rawY.set(e.clientY)
+      mouseX.set(e.clientX)
+      mouseY.set(e.clientY)
       setVisible(true)
     }
 
@@ -46,19 +45,22 @@ export default function CustomCursor() {
     window.addEventListener('mousemove', handleMouseMove, { passive: true })
     document.addEventListener('mouseleave', handleMouseLeave)
     document.addEventListener('mouseenter', handleMouseEnter)
-    document.addEventListener('mouseover', handlePointerOver, { passive: true })
+    window.addEventListener('mouseover', handlePointerOver, { passive: true })
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove)
       document.removeEventListener('mouseleave', handleMouseLeave)
       document.removeEventListener('mouseenter', handleMouseEnter)
-      document.removeEventListener('mouseover', handlePointerOver)
+      window.removeEventListener('mouseover', handlePointerOver)
     }
-  }, [rawX, rawY])
+  }, [mouseX, mouseY])
 
   if (!enabled || !visible) {
     return null
   }
+
+  const size = hovering ? 34 : 18
+  const dotScale = hovering ? 1.8 : 0.7
 
   return (
     <motion.div
@@ -71,17 +73,17 @@ export default function CustomCursor() {
     >
       <div className="relative flex items-center justify-center">
         <motion.div
-          className="rounded-full bg-off-white"
+          className="rounded-full bg-bone"
           animate={{
-            width: hovering ? 34 : 18,
-            height: hovering ? 34 : 18,
+            width: size,
+            height: size,
           }}
           transition={{ duration: 0.15, ease: 'easeOut' }}
         />
         <motion.div
           className="absolute w-1.5 h-1.5 bg-signal-orange rounded-full"
           animate={{
-            scale: hovering ? 1.8 : 0.7,
+            scale: dotScale,
           }}
           transition={{ duration: 0.15, ease: 'easeOut' }}
         />

@@ -4,17 +4,13 @@
 
 /* Scroll Behavior */
 html {
-  scroll-behavior: smooth;
+  @apply scroll-smooth;
   scrollbar-gutter: stable;
-  background-color: #0B0B0A;
 }
 
 /* Body Styles */
 body {
-  background: #0B0B0A;
-  color: #F1EFE9;
-  overflow-x: hidden;
-  font-family: var(--font-inter), 'Inter', sans-serif;
+  @apply bg-obsidian text-bone font-body overflow-x-hidden;
 }
 
 /* Subtle Film Grain */
@@ -29,20 +25,11 @@ body {
   background: transparent url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noiseFilter)" opacity="0.035"/></svg>') repeat;
   pointer-events: none;
   z-index: 999;
-  animation: grain 8s steps(10) infinite;
+  @apply animate-grain;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  body {
-    cursor: none;
-  }
-
-  a,
-  button,
-  [role='button'],
-  input,
-  textarea,
-  select {
+  body, a, button, [role='button'], input, textarea, select {
     cursor: none;
   }
 }
@@ -52,16 +39,7 @@ body {
   position: fixed;
   top: -100px;
   left: 16px;
-  background: #FF5A1F;
-  color: #0B0B0A;
-  padding: 10px 18px;
-  border-radius: 0;
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  z-index: 9999;
-  transition: top 0.15s ease;
+  @apply bg-signal-orange text-obsidian px-[18px] py-[10px] font-mono text-sm font-bold uppercase z-[9999] transition-all;
 }
 
 .skip-to-content:focus {
@@ -80,13 +58,7 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  body,
-  a,
-  button,
-  [role='button'],
-  input,
-  textarea,
-  select {
+  body, a, button, [role='button'], input, textarea, select {
     cursor: auto;
   }
   .bg-grain {
@@ -94,31 +66,9 @@ body {
   }
 }
 
-/* Brutalist Color Tokens */
-.bg-obsidian { background-color: #0B0B0A; }
-.text-obsidian { color: #0B0B0A; }
-
-.bg-bone { background-color: #F1EFE9; }
-.text-bone { color: #F1EFE9; }
-.bg-off-white { background-color: #F1EFE9; }
-.text-off-white { color: #F1EFE9; }
-
-.bg-signal-orange { background-color: #FF5A1F; }
-.text-signal-orange { color: #FF5A1F; }
-
-.bg-concrete-grey { background-color: #77746F; }
-.bg-concrete { background-color: #77746F; }
-.text-concrete-grey { color: #77746F; }
-.text-concrete { color: #77746F; }
-.border-concrete { border-color: #77746F; }
-
-.bg-graphite { background-color: #242321; }
-.text-graphite { color: #242321; }
-.border-graphite { border-color: #242321; }
-
 /* Hard Dividers - Industrial aesthetic */
 .border-brutal {
-  border-color: #242321;
+  @apply border-graphite;
 }
 
 /* Hard Edge Utility */
@@ -132,58 +82,34 @@ body {
   height: 4px;
 }
 ::-webkit-scrollbar-track {
-  background: #0B0B0A;
+  @apply bg-obsidian;
 }
 ::-webkit-scrollbar-thumb {
-  background: #242321;
+  @apply bg-graphite;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #FF5A1F;
-}
-
-/* Hide scrollbar utility */
-.hide-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-.hide-scrollbar::-webkit-scrollbar {
-  display: none;
+  @apply bg-signal-orange;
 }
 
 /* Focus Styles */
 :focus-visible {
-  outline: 2px solid #FF5A1F;
-  outline-offset: -2px;
+  @apply outline outline-2 outline-signal-orange outline-offset-[-2px];
 }
 
 /* Text Mask Reveal Animation */
 .text-mask-reveal {
-  overflow: hidden;
-  display: inline-block;
-  vertical-align: bottom;
+  @apply overflow-hidden inline-block align-bottom;
 }
 
 .text-mask-reveal > span {
-  display: inline-block;
-  transform: translateY(110%);
+  @apply inline-block translate-y-[110%] transition-transform duration-300 ease-out;
 }
 
 .text-mask-reveal:hover > span {
-  transform: translateY(0);
-}
-
-.text-mask-reveal span {
-  transition: transform 0.3s ease-out;
+  @apply translate-y-0;
 }
 
 /* Selection Styles */
 ::selection {
-  background: #FF5A1F;
-  color: #0B0B0A;
-}
-
-/* Keyframes for grain animation */
-@keyframes grain {
-  0%, 100% { opacity: 0.035; }
-  10%, 30%, 50%, 70%, 90% { opacity: 0.04; }
+  @apply bg-signal-orange text-obsidian;
 }

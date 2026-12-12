@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useRef, useEffect } from 'react'
 import Link from 'next/link'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -15,12 +15,15 @@ export default function Hero() {
   const lineRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReducedMotion) return
+
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         defaults: { ease: 'expo.out', duration: 1.2 }
       })
 
-      // Reveal elements
+      // Staggered text reveal
       tl.from('.hero-meta', {
         opacity: 0,
         y: 10,
@@ -41,7 +44,7 @@ export default function Hero() {
         y: 20,
       }, "-=1")
 
-      // Parallax on scroll
+      // Parallax scroll effect
       gsap.to('.hero-title-container', {
         y: -100,
         scrollTrigger: {
@@ -61,10 +64,10 @@ export default function Hero() {
       ref={containerRef}
       className="relative min-h-screen flex flex-col justify-center px-4 md:px-8 lg:px-16 pt-24 overflow-hidden border-b border-graphite"
     >
-      {/* Background decoration */}
-      <div className="absolute top-0 right-0 w-1/3 h-full border-l border-graphite/30 -z-10 hidden lg:block" />
+      {/* Textured background */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(11,11,10,0.3),rgba(11,11,10,0)_70%)]" />
       
-      <div className="max-w-7xl w-full mx-auto">
+      <div className="max-w-7xl w-full mx-auto relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div className="hero-meta flex items-center gap-3">
             <span className="w-2 h-2 bg-signal-orange" />
@@ -80,10 +83,13 @@ export default function Hero() {
         <div className="relative mb-12 hero-title-container">
           <h1 ref={titleRef} className="font-display font-bold leading-[0.85] tracking-tighter text-[15vw] lg:text-[12vw] uppercase">
             <div className="overflow-hidden block">
-              <span className="hero-title-line block">Aditya</span>
+              <span className="hero-title-line block">THINGS I BUILD.</span>
             </div>
             <div className="overflow-hidden block text-signal-orange">
-              <span className="hero-title-line block">Builder</span>
+              <span className="hero-title-line block">IDEAS I TEST.</span>
+            </div>
+            <div className="overflow-hidden block">
+              <span className="hero-title-line block">WORLDS I CREATE.</span>
             </div>
           </h1>
         </div>

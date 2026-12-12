@@ -31,23 +31,23 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Aditya -- Developer Portfolio',
-    template: `%s | Aditya`,
+    default: 'Portfolio',
+    template: `%s | Portfolio`,
   },
-  description: 'Experimental personal developer portfolio showcasing projects and craft',
+  description: 'Experimental industrial editorial / digital brutalist portfolio. THINGS I BUILD. IDEAS I TEST. WORLDS I CREATE.',
   keywords: ['developer', 'portfolio', 'projects', 'web development'],
   metadataBase: METADATA_BASE,
   openGraph: {
-    title: 'Aditya -- Developer Portfolio',
-    description: 'Experimental personal developer portfolio showcasing projects and craft',
-    url: 'https://aditya.portfolio',
-    siteName: 'Aditya Portfolio',
+    title: 'Portfolio',
+    description: 'Experimental industrial editorial / digital brutalist portfolio. THINGS I BUILD. IDEAS I TEST. WORLDS I CREATE.',
+    url: 'https://portfolioo-lilac-six.vercel.app',
+    siteName: 'Portfolio',
     images: [
       {
         url: '/og-image.svg',
         width: 1200,
         height: 630,
-        alt: 'Aditya Portfolio',
+        alt: 'Portfolio',
       },
     ],
     locale: 'en_US',
@@ -55,8 +55,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Aditya -- Developer Portfolio',
-    description: 'Experimental personal developer portfolio showcasing projects and craft',
+    title: 'Portfolio',
+    description: 'Experimental industrial editorial / digital brutalist portfolio. THINGS I BUILD. IDEAS I TEST. WORLDS I CREATE.',
     images: ['/og-image.svg'],
   },
 }

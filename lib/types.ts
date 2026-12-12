@@ -19,6 +19,7 @@ export interface Project {
   results?: string
   lessons?: string
   screenshots?: string[]
+  category?: string
 }
 
 export interface ProjectMeta {
@@ -41,4 +42,20 @@ export interface ProjectMeta {
   results?: string
   lessons?: string
   screenshots?: string[]
+  category?: string
+}
+
+export interface TimelineEvent {
+  year: string
+  title: string
+  description: string
+  type: 'project' | 'learning' | 'achievement' | 'milestone'
+  focus?: string[]
+}
+
+export interface LearningFocus {
+  title: string
+  description: string
+  skills: string[]
+  status: 'active' | 'exploring' | 'mastering'
 }

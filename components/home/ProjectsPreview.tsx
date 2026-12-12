@@ -15,6 +15,9 @@ export default function ProjectsPreview({ projects }: { projects: ProjectMeta[] 
   const sectionRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReducedMotion) return
+
     const ctx = gsap.context(() => {
       const items = gsap.utils.toArray('.project-item')
       
@@ -44,8 +47,9 @@ export default function ProjectsPreview({ projects }: { projects: ProjectMeta[] 
   return (
     <section ref={sectionRef} id="projects" className="py-32 px-4 md:px-8 lg:px-16 bg-obsidian">
       <div className="max-w-7xl mx-auto">
-        <div className="flex items-baseline justify-between border-b border-graphite pb-8 mb-24">
-          <h2 className="text-5xl md:text-7xl font-display font-bold uppercase tracking-tighter">
+        {/* Editorial Header */}
+        <div className="flex items-baseline justify-between border-b-2 border-graphite pb-16 mb-24">
+          <h2 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold uppercase tracking-tighter leading-none">
             Selected <span className="text-signal-orange">Work</span>
           </h2>
           <span className="font-mono text-[10px] text-concrete hidden md:block">
@@ -53,12 +57,13 @@ export default function ProjectsPreview({ projects }: { projects: ProjectMeta[] 
           </span>
         </div>
 
+        {/* Project Previews */}
         <div className="space-y-40">
           {projects.map((project, index) => (
             <div key={project.slug} className="project-item group">
               <Link href={`/projects/${project.slug}`} className="block relative">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                  {/* Project Number */}
+                  {/* Project Number - Left Aligned */}
                   <div className="lg:col-span-1">
                     <span className="project-number block font-display text-4xl text-graphite group-hover:text-signal-orange transition-colors">
                       0{index + 1}
@@ -69,19 +74,22 @@ export default function ProjectsPreview({ projects }: { projects: ProjectMeta[] 
                   <div className="project-content lg:col-span-4 order-2 lg:order-none">
                     <div className="flex gap-2 mb-4">
                       {project.tech.slice(0, 2).map(t => (
-                        <span key={t} className="text-[10px] font-mono text-concrete border border-graphite px-2 py-0.5 uppercase">
+                        <span 
+                          key={t} 
+                          className="text-[10px] font-mono text-concrete border border-graphite px-2 py-0.5 uppercase"
+                        >
                           {t}
                         </span>
                       ))}
                     </div>
-                    <h3 className="text-3xl md:text-4xl font-display font-bold uppercase mb-6 group-hover:text-signal-orange transition-colors">
+                    <h3 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold uppercase mb-6 group-hover:text-signal-orange transition-colors">
                       {project.title}
                     </h3>
                     <p className="text-concrete text-sm font-body leading-relaxed mb-8 max-w-sm">
                       {project.description}
                     </p>
                     <div className="inline-flex items-center gap-4 text-xs font-mono text-bone group-hover:gap-6 transition-all">
-                      VIEW CASE STUDY <span className="text-signal-orange">→</span>
+                      View Case Study <span className="text-signal-orange">→</span>
                     </div>
                   </div>
 
@@ -100,7 +108,10 @@ export default function ProjectsPreview({ projects }: { projects: ProjectMeta[] 
                         {project.title.charAt(0)}
                       </div>
                     )}
+                    {/* Overlay */}
                     <div className="absolute inset-0 bg-obsidian/20 group-hover:bg-transparent transition-colors duration-500" />
+                    {/* Hover border */}
+                    <div className="absolute inset-0 border border-transparent group-hover:border-signal-orange/30 transition-colors pointer-events-none" />
                   </div>
                 </div>
               </Link>
@@ -108,6 +119,7 @@ export default function ProjectsPreview({ projects }: { projects: ProjectMeta[] 
           ))}
         </div>
 
+        {/* View All Link */}
         <div className="mt-32 pt-16 border-t border-graphite text-center">
           <Link
             href="/projects"

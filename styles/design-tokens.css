@@ -1,0 +1,104 @@
+/* Design Tokens for AFTER//BUILD */
+/* Generated from design-tokens.ts */
+
+/* Theme Colors */
+:root {
+  --color-obsidian: #0B0B0A;
+  --color-bone: #F1EFE9;
+  --color-signal-orange: #FF5A1F;
+  --color-concrete: #77746F;
+  --color-graphite: #242321;
+  
+  /* Light/Dark Variants */
+  --color-bone-light: #F8F6F3;
+  --color-signal-orange-dark: #E04A1A;
+  --color-signal-orange-light: #FF845F;
+  --color-concrete-dark: #5A5854;
+  --color-graphite-dark: #1A1917;
+  
+  /* Transparent Variants */
+  --color-signal-orange-10: rgba(255, 90, 31, 0.1);
+  --color-signal-orange-20: rgba(255, 90, 31, 0.2);
+  --color-obsidian-10: rgba(11, 11, 10, 0.1);
+  --color-obsidian-20: rgba(11, 11, 10, 0.2);
+  --color-off-white-10: rgba(241, 239, 233, 0.1);
+  --color-off-white-5: rgba(241, 239, 233, 0.05);
+  --color-graphite-10: rgba(36, 35, 33, 0.1);
+  --color-graphite-20: rgba(36, 35, 33, 0.2);
+  
+  /* Selection States */
+  --selection-bg: #FF5A1F;
+  --selection-text: #0B0B0A;
+}
+
+/* Brutalist Color Tokens - for backward compatibility */
+.bg-obsidian { background-color: var(--color-obsidian); }
+.text-obsidian { color: var(--color-obsidian); }
+
+.bg-bone { background-color: var(--color-bone); }
+.text-bone { color: var(--color-bone); }
+
+.bg-off-white { background-color: var(--color-bone); }
+.text-off-white { color: var(--color-bone); }
+
+.bg-signal-orange { background-color: var(--color-signal-orange); }
+.text-signal-orange { color: var(--color-signal-orange); }
+
+.bg-concrete { background-color: var(--color-concrete); }
+.text-concrete { color: var(--color-concrete); }
+
+.border-concrete { border-color: var(--color-concrete); }
+
+.bg-graphite { background-color: var(--color-graphite); }
+.text-graphite { color: var(--color-graphite); }
+.border-graphite { border-color: var(--color-graphite); }
+
+/* Font Families */
+.font-display { font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif; }
+.font-body { font-family: var(--font-inter), 'Inter', sans-serif; }
+.font-mono { font-family: var(--font-jetbrains-mono), 'JetBrains Mono', monospace; }
+
+/* Spacing Scale */
+:root {
+  --spacing-brutal-1: 0.25rem;
+  --spacing-brutal-2: 0.5rem;
+  --spacing-brutal-3: 1rem;
+  --spacing-brutal-4: 1.5rem;
+  --spacing-brutal-5: 2rem;
+  --spacing-brutal-6: 3rem;
+  --spacing-brutal-8: 4rem;
+  --spacing-brutal-10: 6rem;
+  --spacing-brutal-12: 8rem;
+}
+
+/* Typography Scale */
+:root {
+  --font-size-hero-h1: clamp(4rem, 15vw, 120px);
+  --font-size-hero-h2: clamp(3rem, 12vw, 100px);
+  --font-size-hero-h3: clamp(2rem, 8vw, 80px);
+  
+  --font-size-section-h1: clamp(3rem, 8vw, 96px);
+  --font-size-section-h2: clamp(2.5rem, 7vw, 80px);
+  --font-size-section-h3: clamp(1.5rem, 5vw, 48px);
+  
+  --font-size-body-xl: 1.25rem;
+  --font-size-body-lg: 1.125rem;
+  --font-size-body-base: 1rem;
+  --font-size-body-sm: 0.875rem;
+  --font-size-body-xs: 0.625rem;
+}
+
+/* Animation Tokens */
+:root {
+  --duration-fast: 0.15s;
+  --duration-normal: 0.3s;
+  --duration-medium: 0.5s;
+  --duration-slow: 0.8s;
+  --duration-very-slow: 1.2s;
+}
+
+/* Selection Styles */
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-text);
+}

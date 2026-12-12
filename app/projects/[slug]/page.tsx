@@ -28,21 +28,98 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   const content = renderMarkdown(project.body || '')
 
+  const relatedProjects = getAllProjects()
+    .filter((p) => p.slug !== project.slug && p.status === 'published')
+    .filter((p) => p.tech.some((t) => project.tech.includes(t)))
+    .slice(0, 3)
+
   return (
-    <div className="min-h-screen bg-obsidian text-bone">
-      <article className="max-w-5xl mx-auto px-4 md:px-8 py-20">
+    <div className="min-h-screen bg-obsidian text-off-white">
+      <article className="max-w-4xl mx-auto px-4 md:px-8 py-28">
         <ProjectAnimations project={project} />
 
-        <div 
-          className="space-y-8 text-bone/80 leading-relaxed font-body 
-          [&_h2]:font-display [&_h2]:uppercase [&_h2]:text-3xl [&_h2]:mt-16 [&_h2]:mb-6 [&_h2]:text-bone [&_h2]:font-bold
-          [&_a]:text-signal-orange [&_a]:hover:underline
-          [&_p]:max-w-3xl [&_p]:text-lg
-          [&_strong]:text-bone [&_strong]:font-bold
-          [&_code]:font-mono [&_code]:text-sm [&_code]:bg-graphite/30 [&_code]:px-1
-          [&_pre]:bg-graphite/20 [&_pre]:p-6 [&_pre]:rounded-none [&_pre]:overflow-x-auto [&_pre]:my-8"
-          dangerouslySetInnerHTML={{ __html: content }} 
+        {project.overview && (
+          <section className="case-study-section mb-16">
+            <h2 className="text-2xl font-display uppercase mb-4">Overview</h2>
+            <p className="text-lg text-off-white/70">{project.overview}</p>
+          </section>
+        )}
+
+        {project.problem && (
+          <section className="case-study-section mb-16">
+            <h2 className="text-2xl font-display uppercase mb-4">Problem</h2>
+            <p className="text-lg text-off-white/70">{project.problem}</p>
+          </section>
+        )}
+
+        {project.approach && (
+          <section className="case-study-section mb-16">
+            <h2 className="text-2xl font-display uppercase mb-4">Approach</h2>
+            <p className="text-lg text-off-white/70">{project.approach}</p>
+          </section>
+        )}
+
+        {project.architecture && (
+          <section className="case-study-section mb-16">
+            <h2 className="text-2xl font-display uppercase mb-4">Architecture</h2>
+            <p className="text-lg text-off-white/70">{project.architecture}</p>
+          </section>
+        )}
+
+        {project.challenges.length > 0 && (
+          <section className="case-study-section mb-16">
+            <h2 className="text-2xl font-display uppercase mb-4">Challenges</h2>
+            <ul className="list-disc ml-6 space-y-2 text-lg text-off-white/70">
+              {project.challenges.map((challenge, i) => (
+                <li key={i}>{challenge}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {project.screenshots.length > 0 && (
+          <section className="case-study-section mb-16">
+            <h2 className="text-2xl font-display uppercase mb-4">Screenshots</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {project.screenshots.map((src, i) => (
+                <img key={i} src={src} alt={`Screenshot ${i + 1}`} className="border border-off-white/10" />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {project.results && (
+          <section className="case-study-section mb-16">
+            <h2 className="text-2xl font-display uppercase mb-4">Results</h2>
+            <p className="text-lg text-off-white/70">{project.results}</p>
+          </section>
+        )}
+
+        {project.lessons && (
+          <section className="case-study-section mb-16">
+            <h2 className="text-2xl font-display uppercase mb-4">Lessons Learned</h2>
+            <p className="text-lg text-off-white/70">{project.lessons}</p>
+          </section>
+        )}
+
+        <div
+          className="prose-content space-y-6 text-off-white/80 leading-relaxed [&_h2]:font-display [&_h2]:uppercase [&_h2]:text-2xl [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:text-off-white [&_a]:text-signal-orange [&_a]:hover:underline"
+          dangerouslySetInnerHTML={{ __html: content }}
         />
+
+        {relatedProjects.length > 0 && (
+          <section className="mt-24 pt-12 border-t border-off-white/10">
+            <h2 className="text-2xl font-display uppercase mb-8">Related Projects</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {relatedProjects.map((p) => (
+                <a key={p.slug} href={`/projects/${p.slug}`} className="border border-off-white/10 p-4 hover:border-signal-orange transition-colors">
+                  <h3 className="font-display uppercase mb-2">{p.title}</h3>
+                  <p className="text-sm text-off-white/60 line-clamp-2">{p.description}</p>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
       </article>
     </div>
   )

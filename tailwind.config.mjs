@@ -1,9 +1,12 @@
+/** @type {import('tailwindcss').Config} */
 const config = {
   content: [
     './app/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx}',
     './pages/**/*.{js,ts,jsx,tsx}',
+    './styles/**/*.{css}',
   ],
+  darkMode: ['class'],
   theme: {
     extend: {
       colors: {
@@ -54,6 +57,7 @@ const config = {
         'shimmer': 'shimmer 2s linear infinite',
         'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
         'slide-up': 'slideUp 0.5s ease-out forwards',
+        'grain': 'grain 8s steps(10) infinite',
       },
       keyframes: {
         blob: {
@@ -74,6 +78,13 @@ const config = {
           from: { opacity: 0, transform: 'translateY(20px)' },
           to: { opacity: 1, transform: 'translateY(0)' },
         },
+        grain: {
+          '0%, 100%': { opacity: 0.035 },
+          '10%, 30%, 50%, 70%, 90%': { opacity: 0.04 },
+        },
+      },
+      backdropBlur: {
+        xs: '2px',
       },
     },
   },

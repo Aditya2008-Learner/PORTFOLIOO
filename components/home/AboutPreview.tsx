@@ -1,8 +1,13 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
-import { motion, AnimatePresence } from 'framer-motion'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger)
+}
 
 const techStack = [
   { name: 'Next.js', category: 'Frontend' },
@@ -10,10 +15,8 @@ const techStack = [
   { name: 'TypeScript', category: 'Frontend' },
   { name: 'Tailwind CSS', category: 'Frontend' },
   { name: 'GSAP', category: 'Motion' },
-  { name: 'Framer Motion', category: 'Motion' },
   { name: 'Node.js', category: 'Backend' },
   { name: 'Express', category: 'Backend' },
-  { name: 'MongoDB', category: 'Backend' },
   { name: 'Vercel', category: 'Tooling' },
   { name: 'Git', category: 'Tooling' },
 ]
@@ -22,6 +25,28 @@ const categories = ['All', 'Frontend', 'Motion', 'Backend', 'Tooling']
 
 export default function AboutPreview() {
   const [activeCategory, setActiveCategory] = useState('All')
+  const sectionRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReducedMotion) return
+
+    const ctx = gsap.context(() => {
+      gsap.from(sectionRef.current, {
+        opacity: 0,
+        y: 30,
+        duration: 0.8,
+        ease: 'power4.out',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 85%',
+          toggleActions: 'play none none reverse'
+        }
+      })
+    }, sectionRef)
+
+    return () => ctx.revert()
+  }, [])
 
   const filteredTech =
     activeCategory === 'All'
@@ -29,11 +54,10 @@ export default function AboutPreview() {
       : techStack.filter((tech) => tech.category === activeCategory)
 
   return (
-    <section id="about" className="py-32 px-4 md:px-8 lg:px-16 border-t border-graphite bg-obsidian">
+    <section ref={sectionRef} id="about" className="py-32 px-4 md:px-8 lg:px-16 border-t border-graphite bg-obsidian">
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
           
-          {/* Editorial Column */}
           <div className="lg:col-span-7">
             <span className="font-mono text-[10px] text-signal-orange tracking-widest uppercase block mb-8">
               Profile // Independent Developer
@@ -67,7 +91,6 @@ export default function AboutPreview() {
             </div>
           </div>
 
-          {/* Tech Spec Column */}
           <div className="lg:col-span-5 border-l border-graphite pl-8 lg:pl-16 h-full">
             <div className="flex flex-col h-full">
               <div className="flex flex-wrap gap-2 mb-12">
@@ -87,25 +110,19 @@ export default function AboutPreview() {
               </div>
 
               <div className="flex-1 space-y-px bg-graphite border border-graphite">
-                <AnimatePresence mode="popLayout">
-                  {filteredTech.map((tech) => (
-                    <motion.div
-                      key={tech.name}
-                      layout
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      className="bg-obsidian px-6 py-4 flex justify-between items-center group hover:bg-graphite/10 transition-colors"
-                    >
-                      <span className="font-mono text-sm text-bone group-hover:text-signal-orange transition-colors">
-                        {tech.name}
-                      </span>
-                      <span className="font-mono text-[9px] text-concrete uppercase tracking-widest">
-                        {tech.category}
-                      </span>
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
+                {filteredTech.map((tech) => (
+                  <div
+                    key={tech.name}
+                    className="bg-obsidian px-6 py-4 flex justify-between items-center group hover:bg-graphite/10 transition-colors"
+                  >
+                    <span className="font-mono text-sm text-bone group-hover:text-signal-orange transition-colors">
+                      {tech.name}
+                    </span>
+                    <span className="font-mono text-[9px] text-concrete uppercase tracking-widest">
+                      {tech.category}
+                    </span>
+                  </div>
+                ))}
               </div>
 
               <div className="mt-12">
