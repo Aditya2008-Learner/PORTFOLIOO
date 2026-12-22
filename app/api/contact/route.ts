@@ -1,76 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
-
-const MAX_LENGTHS = {
-  name: 100,
-  email: 254,
-  subject: 200,
-  message: 2000,
-}
-
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
-interface ContactData {
-  name: string
-  email: string
-  subject: string
-  message: string
-}
-
-function validateEmail(email: string): boolean {
-  return emailRegex.test(email) && email.length <= MAX_LENGTHS.email
-}
-
-function validateContactData(data: ContactData): { valid: boolean; error?: string } {
-  if (!data || typeof data !== 'object') {
-    return { valid: false, error: 'Invalid request body' }
-  }
-
-  const { name, email, subject, message } = data
-
-  if (!name || typeof name !== 'string' || name.trim().length === 0) {
-    return { valid: false, error: 'Name is required' }
-  }
-
-  if (!email || typeof email !== 'string' || email.trim().length === 0) {
-    return { valid: false, error: 'Email is required' }
-  }
-
-  if (!subject || typeof subject !== 'string' || subject.trim().length === 0) {
-    return { valid: false, error: 'Subject is required' }
-  }
-
-  if (!message || typeof message !== 'string' || message.trim().length === 0) {
-    return { valid: false, error: 'Message is required' }
-  }
-
-  if (name.length > MAX_LENGTHS.name) {
-    return { valid: false, error: `Name must be less than ${MAX_LENGTHS.name} characters` }
-  }
-
-  if (email.length > MAX_LENGTHS.email) {
-    return { valid: false, error: `Email must be less than ${MAX_LENGTHS.email} characters` }
-  }
-
-  if (subject.length > MAX_LENGTHS.subject) {
-    return { valid: false, error: `Subject must be less than ${MAX_LENGTHS.subject} characters` }
-  }
-
-  if (message.length > MAX_LENGTHS.message) {
-    return { valid: false, error: `Message must be less than ${MAX_LENGTHS.message} characters` }
-  }
-
-  if (!validateEmail(email.trim())) {
-    return { valid: false, error: 'Invalid email format' }
-  }
-
-  return { valid: true }
-}
+import { validateContactForm } from '@/lib/validation'
 
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
 
-    const { valid, error } = validateContactData(body)
+    const { valid, error } = validateContactForm({
+      name: body.name || '',
+      email: body.email || '',
+      subject: body.subject || '',
+      message: body.message || '',
+    })
     if (!valid) {
       return NextResponse.json(
         { success: false, error: error || 'Validation failed' },

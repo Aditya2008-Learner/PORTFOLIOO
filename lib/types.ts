@@ -22,28 +22,8 @@ export interface Project {
   category?: string
 }
 
-export interface ProjectMeta {
-  slug: string
-  title: string
-  description: string
-  tech: string[]
-  period: string
-  status: 'published' | 'draft'
-  featured?: boolean
-  image?: string
-  demo?: string
-  github?: string
-  date: string
-  overview?: string
-  problem?: string
-  approach?: string
-  architecture?: string
-  challenges?: string[]
-  results?: string
-  lessons?: string
-  screenshots?: string[]
-  category?: string
-}
+// ProjectMeta is Project without body (used for listings/previews)
+export type ProjectMeta = Omit<Project, 'body'>
 
 export interface TimelineEvent {
   year: string

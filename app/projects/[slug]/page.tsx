@@ -66,22 +66,22 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </section>
         )}
 
-        {project.challenges.length > 0 && (
+        {project.challenges && project.challenges.length > 0 && (
           <section className="case-study-section mb-16">
             <h2 className="text-2xl font-display uppercase mb-4">Challenges</h2>
             <ul className="list-disc ml-6 space-y-2 text-lg text-off-white/70">
-              {project.challenges.map((challenge, i) => (
+              {project.challenges!.map((challenge: string, i: number) => (
                 <li key={i}>{challenge}</li>
               ))}
             </ul>
           </section>
         )}
 
-        {project.screenshots.length > 0 && (
+        {project.screenshots && project.screenshots.length > 0 && (
           <section className="case-study-section mb-16">
             <h2 className="text-2xl font-display uppercase mb-4">Screenshots</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {project.screenshots.map((src, i) => (
+              {project.screenshots!.map((src: string, i: number) => (
                 <img key={i} src={src} alt={`Screenshot ${i + 1}`} className="border border-off-white/10" />
               ))}
             </div>

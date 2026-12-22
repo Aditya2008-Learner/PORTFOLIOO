@@ -1,7 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
-import type { ProjectMeta } from './types'
+import type { Project, ProjectMeta } from './types'
 
 const projectsDir = path.join(process.cwd(), 'projects')
 
@@ -21,7 +21,7 @@ export function getProjectSlugs(): string[] {
   }
 }
 
-export function getProjectBySlug(slug: string): (ProjectMeta & { body: string }) | null {
+export function getProjectBySlug(slug: string): Project | null {
   try {
     const filePath = path.join(projectsDir, `${slug}.mdx`)
     if (!fs.existsSync(filePath)) return null
@@ -62,8 +62,8 @@ export function getProjectBySlug(slug: string): (ProjectMeta & { body: string })
 export function getAllProjects(): ProjectMeta[] {
   return getProjectSlugs()
     .map((slug) => getProjectBySlug(slug))
-    .filter((project): project is ProjectMeta & { body: string } => project !== null)
-    .map(({ body: _body, ...meta }) => meta)
+    .filter((project): project is Project => project !== null)
+    .map(({ body: _body, ...meta }) => meta as ProjectMeta)
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 }
 

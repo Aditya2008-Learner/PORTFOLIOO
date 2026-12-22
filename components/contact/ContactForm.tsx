@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { validateField, MAX_LENGTHS } from '@/lib/validation'
 
 interface ContactFormState {
   name: string
@@ -25,32 +26,6 @@ export default function ContactForm() {
   })
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
   const [error, setError] = useState('')
-
-  const MAX_LENGTHS = {
-    name: 100,
-    email: 254,
-    subject: 200,
-    message: 2000,
-  }
-
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
-  const validateEmail = (email: string): boolean => {
-    return emailRegex.test(email) && email.length <= MAX_LENGTHS.email
-  }
-
-  const validateField = (name: keyof ContactFormState, value: string): string => {
-    if (!value.trim()) {
-      return `${name} is required`
-    }
-    if (value.length > MAX_LENGTHS[name]) {
-      return `${name} must be less than ${MAX_LENGTHS[name]} characters`
-    }
-    if (name === 'email' && !validateEmail(value)) {
-      return 'Please enter a valid email address'
-    }
-    return ''
-  }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target

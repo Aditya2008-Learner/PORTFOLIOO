@@ -1,23 +1,17 @@
+import { COLORS } from './lib/colors.ts'
+
 /** @type {import('tailwindcss').Config} */
 const config = {
   content: [
     './app/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx}',
     './pages/**/*.{js,ts,jsx,tsx}',
-    './styles/**/*.{css}',
+    './styles/**/*.css',
   ],
   darkMode: ['class'],
   theme: {
     extend: {
-      colors: {
-        obsidian: '#0B0B0A',
-        'off-white': '#F1EFE9',
-        'signal-orange': '#FF5A1F',
-        concrete: '#77746F',
-        'concrete-grey': '#77746F',
-        graphite: '#242321',
-        bone: '#F1EFE9',
-      },
+      colors: COLORS,
       fontFamily: {
         display: ['Space Grotesk', 'sans-serif'],
         body: ['Inter', 'sans-serif'],

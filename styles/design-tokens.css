@@ -1,12 +1,14 @@
 /* Design Tokens for AFTER//BUILD */
-/* Generated from design-tokens.ts */
+/* Generated from lib/colors.ts */
 
 /* Theme Colors */
 :root {
   --color-obsidian: #0B0B0A;
   --color-bone: #F1EFE9;
+  --color-off-white: #F1EFE9;
   --color-signal-orange: #FF5A1F;
   --color-concrete: #77746F;
+  --color-concrete-grey: #77746F;
   --color-graphite: #242321;
   
   /* Light/Dark Variants */
@@ -15,6 +17,7 @@
   --color-signal-orange-light: #FF845F;
   --color-concrete-dark: #5A5854;
   --color-graphite-dark: #1A1917;
+  --color-graphite-light: #353430;
   
   /* Transparent Variants */
   --color-signal-orange-10: rgba(255, 90, 31, 0.1);
@@ -22,6 +25,7 @@
   --color-obsidian-10: rgba(11, 11, 10, 0.1);
   --color-obsidian-20: rgba(11, 11, 10, 0.2);
   --color-off-white-10: rgba(241, 239, 233, 0.1);
+  --color-off-white-20: rgba(241, 239, 233, 0.2);
   --color-off-white-5: rgba(241, 239, 233, 0.05);
   --color-graphite-10: rgba(36, 35, 33, 0.1);
   --color-graphite-20: rgba(36, 35, 33, 0.2);
@@ -38,8 +42,8 @@
 .bg-bone { background-color: var(--color-bone); }
 .text-bone { color: var(--color-bone); }
 
-.bg-off-white { background-color: var(--color-bone); }
-.text-off-white { color: var(--color-bone); }
+.bg-off-white { background-color: var(--color-off-white); }
+.text-off-white { color: var(--color-off-white); }
 
 .bg-signal-orange { background-color: var(--color-signal-orange); }
 .text-signal-orange { color: var(--color-signal-orange); }

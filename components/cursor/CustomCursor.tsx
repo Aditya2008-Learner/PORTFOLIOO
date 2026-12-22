@@ -24,15 +24,14 @@ export default function CustomCursor() {
     }
 
     setEnabled(true)
+    setVisible(true)
 
     const handleMouseMove = (e: MouseEvent) => {
       mouseX.set(e.clientX)
       mouseY.set(e.clientY)
-      setVisible(true)
     }
 
     const handleMouseLeave = () => setVisible(false)
-    const handleMouseEnter = () => setVisible(true)
 
     const handlePointerOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null
@@ -44,13 +43,11 @@ export default function CustomCursor() {
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true })
     document.addEventListener('mouseleave', handleMouseLeave)
-    document.addEventListener('mouseenter', handleMouseEnter)
     window.addEventListener('mouseover', handlePointerOver, { passive: true })
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove)
       document.removeEventListener('mouseleave', handleMouseLeave)
-      document.removeEventListener('mouseenter', handleMouseEnter)
       window.removeEventListener('mouseover', handlePointerOver)
     }
   }, [mouseX, mouseY])

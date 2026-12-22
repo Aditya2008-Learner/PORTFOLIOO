@@ -4,19 +4,13 @@ import { useRef, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ProjectMeta } from '@/lib/types'
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger)
-}
 
 interface CaseStudyProps {
   project: ProjectMeta
-  children?: React.ReactNode
 }
 
-export default function CaseStudy({ project, children }: CaseStudyProps) {
+export default function CaseStudy({ project }: CaseStudyProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   
   const sectionRefs = {
@@ -85,10 +79,8 @@ export default function CaseStudy({ project, children }: CaseStudyProps) {
     return () => ctx.revert()
   }, [])
 
-  const hasCaseStudyFields = !!(project.problem || project.approach || project.architecture)
-
   return (
-    <div ref={containerRef} className="bg-obsidian text-off-white min-h-screen selection:bg-signal-orange selection:text-obsidian">
+    <div ref={containerRef} className="bg-obsidian text-bone min-h-screen selection:bg-signal-orange selection:text-obsidian">
       {/* Back Navigation - Minimal Monospace */}
       <nav className="fixed top-32 left-4 md:left-8 z-40 mix-blend-difference">
         <Link

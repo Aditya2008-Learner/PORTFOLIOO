@@ -3,12 +3,7 @@
 import { useRef, useEffect } from 'react'
 import Link from 'next/link'
 import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { timelineEvents } from '@/lib/timeline'
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger)
-}
 
 export default function Timeline() {
   const containerRef = useRef<HTMLElement>(null)
