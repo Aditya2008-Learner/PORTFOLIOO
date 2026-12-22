@@ -13,9 +13,10 @@ if (typeof window !== 'undefined') {
 
 interface CaseStudyProps {
   project: ProjectMeta
+  children?: React.ReactNode
 }
 
-export default function CaseStudy({ project }: CaseStudyProps) {
+export default function CaseStudy({ project, children }: CaseStudyProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   
   const sectionRefs = {

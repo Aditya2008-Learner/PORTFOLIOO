@@ -23,23 +23,7 @@ const config = {
         body: ['Inter', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
-      spacing: {
-        brutal: {
-          1: '0.25rem',
-          2: '0.5rem',
-          3: '1rem',
-          4: '1.5rem',
-          5: '2rem',
-          6: '3rem',
-          8: '4rem',
-          10: '6rem',
-          12: '8rem',
-          16: '12rem',
-          20: '16rem',
-          24: '20rem',
-          32: '32rem',
-        },
-      },
+      
       container: {
         center: true,
         padding: '2rem',
