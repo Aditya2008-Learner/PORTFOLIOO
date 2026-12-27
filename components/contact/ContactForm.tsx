@@ -255,17 +255,15 @@ export default function ContactForm() {
             <div className="lg:col-span-5">
               <div className="mt-24 pt-12 border-t border-graphite">
                 <h2 className="text-2xl font-display uppercase tracking-wider mb-6">TRANSMISSION</h2>
-                <div className="space-y-3 text-sm font-mono text-concrete">
-                  <div>
-                    <span className="text-signal-orange">ENDPOINT:</span> Formspree
+                  <div className="space-y-3 text-sm font-mono text-concrete">
+                    <div>
+                      <span className="text-signal-orange">ENDPOINT:</span> Formspree
+                    </div>
+                    <div>
+                      <span className="text-signal-orange">PROTOCOL:</span> HTTPS API
+                    </div>
                   </div>
-                  <div>
-                    <span className="text-signal-orange">PROTOCOL:</span> HTTPS API
-                  </div>
-                  <div>
-                    <span className="text-signal-orange">STATUS:</span> {' '}
-                    {process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT ? 'CONFIGURED' : 'UNAVAILABLE'}
-                  </div>
+
                   <div className="mt-8 pt-8 border-t border-graphite">
                     <span className="text-xs text-signal-orange">NOTES</span>
                     <ul className="mt-2 space-y-2 text-xs text-concrete">

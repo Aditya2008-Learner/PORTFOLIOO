@@ -1,7 +1,46 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { validateContactForm } from '@/lib/validation'
 
+// Simple in-memory rate limiter (not suitable for large-scale production, 
+// but effective for a portfolio site)
+const rateLimitMap = new Map<string, { count: number; lastReset: number }>()
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now()
+  const limit = rateLimitMap.get(ip)
+
+  if (!limit || now - limit.lastReset > 60000) {
+    rateLimitMap.set(ip, { count: 1, lastReset: now })
+    return false
+  }
+
+  if (limit.count >= 5) { // 5 requests per minute
+    return true
+  }
+
+  limit.count++
+  return false
+}
+
 export async function POST(request: NextRequest) {
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0] || 'anonymous'
+  if (isRateLimited(ip)) {
+    return NextResponse.json(
+      { success: false, error: 'Too many requests' },
+      { status: 429, headers: { 'Retry-After': '60' } }
+    )
+  }
+
+  // CSRF check: verify origin/referer or custom header
+  const origin = request.headers.get('origin')
+  const host = request.headers.get('host')
+  if (origin && host && !origin.includes(host)) {
+    return NextResponse.json(
+      { success: false, error: 'Invalid origin' },
+      { status: 403 }
+    )
+  }
+
   try {
     const body = await request.json()
 
