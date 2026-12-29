@@ -99,11 +99,7 @@ export default function Navigation() {
   return (
     <header
       ref={navRef}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${
-        scrolled || mobileOpen
-          ? 'bg-obsidian border-graphite py-4'
-          : 'bg-transparent border-transparent py-8'
-      }`}
+      className="fixed top-0 left-0 right-0 z-50 bg-obsidian border-b border-graphite py-4"
     >
       <div className="max-w-[1800px] mx-auto flex justify-between items-center px-4 md:px-8 lg:px-16">
         <Link

@@ -66,64 +66,68 @@ export default function ProjectsPreview({ projects }: { projects: ProjectMeta[] 
                   </div>
 
                   {/* Project Content */}
-                  <div className="project-content lg:col-span-4 order-2 lg:order-none">
-                    <div className="flex gap-2 mb-4">
-                      {project.tech.slice(0, 2).map(t => (
-                        <span 
-                          key={t} 
-                          className="text-[10px] font-mono text-concrete border border-graphite px-2 py-0.5 uppercase"
-                        >
-                          {t}
-                        </span>
-                      ))}
+                  <div className="project-content lg:col-span-4 order-2 lg:order-none flex flex-col justify-between h-full">
+                    <div>
+                      <div className="flex gap-2 mb-4">
+                        {project.tech.slice(0, 2).map(t => (
+                          <span 
+                            key={t} 
+                            className="text-[10px] font-mono text-concrete border border-graphite px-2 py-0.5 uppercase"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                      <h3 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold uppercase mb-6 group-hover:text-signal-orange transition-colors">
+                        {project.title}
+                      </h3>
+                      <p className="text-off-white/70 text-sm font-body leading-relaxed mb-8 max-w-sm">
+                        {project.description}
+                      </p>
                     </div>
-                    <h3 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold uppercase mb-6 group-hover:text-signal-orange transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-concrete text-sm font-body leading-relaxed mb-8 max-w-sm">
-                      {project.description}
-                    </p>
-                    <div className="inline-flex items-center gap-4 text-xs font-mono text-bone group-hover:gap-6 transition-all">
+                    <div className="inline-flex items-center gap-4 text-xs font-mono text-bone group-hover:gap-6 transition-all mt-auto">
                       View Case Study <span className="text-signal-orange">→</span>
                     </div>
                   </div>
 
-                  {/* Project Image */}
-                  <div className="lg:col-span-7 project-image-container relative aspect-[16/10] overflow-hidden border border-graphite bg-graphite/20">
-                    {project.image ? (
-                      <Image
-                        src={project.image}
-                        alt={project.title}
-                        fill
-                        className="object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
-                        sizes="(max-width: 1024px) 100vw, 800px"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center font-display text-8xl text-obsidian select-none">
-                        {project.title.charAt(0)}
-                      </div>
-                    )}
-                    {/* Overlay */}
-                    <div className="absolute inset-0 bg-obsidian/20 group-hover:bg-transparent transition-colors duration-500" />
-                    {/* Hover border */}
-                    <div className="absolute inset-0 border border-transparent group-hover:border-signal-orange/30 transition-colors pointer-events-none" />
-                  </div>
+                {/* Project Image */}
+                <div className="lg:col-span-7 project-image-container relative aspect-[16/10] overflow-hidden border border-graphite bg-graphite/20">
+                  {project.image ? (
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      className="object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
+                      sizes="(max-width: 1024px) 100vw, 800px"
+                    />
+                  ) : (
+                    <div className="w-full h-full p-8 flex flex-col justify-between bg-obsidian border-t-4 border-signal-orange">
+                      <div className="font-mono text-[10px] text-concrete">0{index + 1} // SPEC</div>
+                      <div className="font-display text-2xl font-bold uppercase">{project.title}</div>
+                      <div className="flex flex-wrap gap-2 text-[9px] font-mono text-concrete uppercase">{project.tech.slice(0, 3).join(' / ')}</div>
+                    </div>
+                  )}
+                  {/* Overlay */}
+                  <div className="absolute inset-0 bg-obsidian/20 group-hover:bg-transparent transition-colors duration-500" />
+                  {/* Hover border */}
+                  <div className="absolute inset-0 border border-transparent group-hover:border-signal-orange/30 transition-colors pointer-events-none" />
                 </div>
-              </Link>
-            </div>
-          ))}
-        </div>
-
-        {/* View All Link */}
-        <div className="mt-32 pt-16 border-t border-graphite text-center">
-          <Link
-            href="/projects"
-            className="group inline-flex items-center gap-8 text-2xl md:text-4xl font-display font-bold uppercase hover:text-signal-orange transition-colors"
-          >
-            Explore Full Archive <span className="text-signal-orange group-hover:translate-x-4 transition-transform">→</span>
-          </Link>
-        </div>
+              </div>
+            </Link>
+          </div>
+        ))}
       </div>
-    </section>
-  )
+
+      {/* View All Link */}
+      <div className="mt-32 pt-16 border-t border-graphite text-center">
+        <Link
+          href="/projects"
+          className="group inline-flex items-center gap-8 text-2xl md:text-4xl font-display font-bold uppercase hover:text-signal-orange transition-colors"
+        >
+          Explore Full Archive <span className="text-signal-orange group-hover:translate-x-4 transition-transform">→</span>
+        </Link>
+      </div>
+    </div>
+  </section>
+)
 }

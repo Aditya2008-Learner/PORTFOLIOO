@@ -4,7 +4,7 @@
 export const COLORS = {
   // Primary palette
   obsidian: '#0B0B0A',
-  bone: '#F1EFE9',
+  bone: '#dad8d3',
   'off-white': '#F1EFE9', // Mapping to bone for consistency
   'signal-orange': '#FF5A1F',
   concrete: '#77746F',

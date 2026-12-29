@@ -57,26 +57,26 @@ export default function Hero() {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-screen flex flex-col justify-center px-4 md:px-8 lg:px-16 pt-24 overflow-hidden border-b border-graphite"
+      className="relative min-h-screen flex flex-col justify-center px-4 md:px-8 lg:px-16 pt-32 pb-16 overflow-hidden border-b border-graphite"
     >
       {/* Textured background */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(11,11,10,0.3),rgba(11,11,10,0)_70%)]" />
       
       <div className="max-w-7xl w-full mx-auto relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-          <div className="hero-meta flex items-center gap-3">
+        <div className="hero-meta flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4 border-b border-graphite pb-8">
+          <div className="flex items-center gap-3">
             <span className="w-2 h-2 bg-signal-orange" />
             <span className="font-mono text-[10px] tracking-[0.2em] text-concrete uppercase">
               Available for industrial scale projects
             </span>
           </div>
-          <div className="hero-meta font-mono text-[10px] tracking-[0.2em] text-concrete uppercase">
+          <div className="font-mono text-[10px] tracking-[0.2em] text-concrete uppercase">
             2025 // EDITION.01
           </div>
         </div>
 
         <div className="relative mb-12 hero-title-container">
-          <h1 ref={titleRef} className="font-display font-bold leading-[0.85] tracking-tighter text-[15vw] lg:text-[12vw] uppercase">
+          <h1 ref={titleRef} className="font-display font-bold leading-[0.85] tracking-tighter text-[clamp(4rem,15vw,14rem)] uppercase">
             <div className="overflow-hidden block">
               <span className="hero-title-line block">THINGS I BUILD.</span>
             </div>
