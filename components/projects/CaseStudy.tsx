@@ -80,7 +80,7 @@ export default function CaseStudy({ project }: CaseStudyProps) {
   }, [])
 
   return (
-    <div ref={containerRef} className="bg-obsidian text-bone min-h-screen selection:bg-signal-orange selection:text-obsidian">
+    <div ref={containerRef} className="bg-obsidian text-off-white min-h-screen selection:bg-signal-orange selection:text-obsidian">
       {/* Back Navigation - Minimal Monospace */}
       <nav className="fixed top-32 left-4 md:left-8 z-40 mix-blend-difference">
         <Link

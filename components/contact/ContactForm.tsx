@@ -29,20 +29,25 @@ export default function ContactForm() {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
-    const trimmed = value.trim()
-    setFormData(prev => ({ ...prev, [name]: trimmed }))
+    setFormData(prev => ({ ...prev, [name]: value }))
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
 
-    for (const key of Object.keys(formData) as (keyof ContactFormState)[]) {
-      const err = validateField(key, formData[key])
+    const trimmedData = {
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      subject: formData.subject.trim(),
+      message: formData.message.trim(),
+    }
+
+    for (const key of Object.keys(trimmedData) as (keyof ContactFormState)[]) {
+      const err = validateField(key, trimmedData[key])
       if (err) {
         setError(err)
         setStatus('error')
-        setTimeout(() => setStatus('idle'), 3000)
         return
       }
     }
@@ -55,12 +60,7 @@ export default function ContactForm() {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          name: formData.name.trim(),
-          email: formData.email.trim(),
-          subject: formData.subject.trim(),
-          message: formData.message.trim(),
-        }),
+        body: JSON.stringify(trimmedData),
       })
 
       const data: FormResponse = await response.json()
@@ -71,16 +71,17 @@ export default function ContactForm() {
 
       setFormData({ name: '', email: '', subject: '', message: '' })
       setStatus('success')
-    } catch (error) {
-      console.error('Contact form error:', error)
-      setError('Network error. Please check your connection and try again.')
+    } catch (err: any) {
+      console.error('Contact form error:', err)
+      setError(err.message || 'Network error. Please check your connection and try again.')
       setStatus('error')
-      setTimeout(() => setStatus('idle'), 3000)
     }
   }
 
   const resetForm = () => {
-    setFormData({ name: '', email: '', subject: '', message: '' })
+    if (status === 'success') {
+      setFormData({ name: '', email: '', subject: '', message: '' })
+    }
     setError('')
     setStatus('idle')
   }
@@ -123,7 +124,7 @@ export default function ContactForm() {
                       Transmission Received
                     </h3>
                     <p className="font-mono text-xs text-concrete" aria-live="polite">
-                      {error || 'Message queued for delivery'}
+                      Message queued for delivery
                     </p>
                     <button
                       onClick={resetForm}
@@ -269,7 +270,7 @@ export default function ContactForm() {
                     <ul className="mt-2 space-y-2 text-xs text-concrete">
                       <li>Message will be delivered to configured endpoint</li>
                       <li>Set NEXT_PUBLIC_FORMSPREE_ENDPOINT in environment</li>
-                      <li>Form will show error if provider unavailable</li>
+                      <li>Form will show error if backend API unavailable</li>
                     </ul>
                   </div>
                 </div>

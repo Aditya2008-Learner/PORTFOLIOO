@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation'
+import Image from 'next/image'
 import { renderMarkdown } from '@/lib/renderMarkdown'
 import { getAllProjects, getProjectBySlug } from '@/lib/mdx'
 import ProjectAnimations from '@/components/projects/ProjectAnimations'
@@ -82,7 +83,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <h2 className="text-2xl font-display uppercase mb-4">Screenshots</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {project.screenshots!.map((src: string, i: number) => (
-                <img key={i} src={src} alt={`Screenshot ${i + 1}`} className="border border-off-white/10" />
+                <div key={i} className="relative aspect-video border border-off-white/10 overflow-hidden">
+                  <Image 
+                    src={src} 
+                    alt={`Screenshot ${i + 1}`} 
+                    fill
+                    className="object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                  />
+                </div>
               ))}
             </div>
           </section>

@@ -142,12 +142,9 @@ export default function Navigation() {
           type="button"
           ref={toggleButtonRef}
           onClick={() => {
-            setMobileOpen((prev) => !prev)
-            if (!mobileOpen) {
-              document.body.style.overflow = 'hidden'
-            } else {
-              document.body.style.overflow = ''
-            }
+            const nextOpen = !mobileOpen
+            setMobileOpen(nextOpen)
+            document.body.style.overflow = nextOpen ? 'hidden' : ''
           }}
           className="md:hidden w-12 h-12 flex items-center justify-center text-bone border border-graphite hover:border-signal-orange focus:outline-none focus:ring-2 focus:ring-signal-orange focus:ring-offset-2 transition-colors"
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}

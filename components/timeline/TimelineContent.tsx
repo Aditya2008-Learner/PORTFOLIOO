@@ -28,13 +28,11 @@ export default function TimelineContent() {
   const getTypeColor = (type: string) => {
     switch (type) {
       case 'project':
+      case 'milestone':
         return 'text-signal-orange'
       case 'learning':
         return 'text-bone'
       case 'achievement':
-        return 'text-concrete'
-      case 'milestone':
-        return 'text-signal-orange'
       default:
         return 'text-concrete'
     }

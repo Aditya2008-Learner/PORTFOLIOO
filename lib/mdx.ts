@@ -5,33 +5,32 @@ import type { Project, ProjectMeta } from './types'
 
 const projectsDir = path.join(process.cwd(), 'projects')
 
-function isPublishedProject(name: string): boolean {
-  const basename = name.replace(/\.mdx$/i, '')
-  return !name.startsWith('.') && !basename.startsWith('TEMPLATE') && !basename.includes('_')
-}
+// Module-level cache to avoid re-reading MDX files from disk on every call
+const projectCache = new Map<string, { project: Project | null; timestamp: number }>()
+const CACHE_TTL_MS = 60_000 // Cache for 60 seconds
 
-export function getProjectSlugs(): string[] {
-  try {
-    const files = fs.readdirSync(projectsDir)
-    return files
-      .filter((name) => name.endsWith('.mdx') && isPublishedProject(name))
-      .map((name) => name.replace(/\.mdx$/i, ''))
-  } catch (error) {
-    return []
+function getCachedProjectBySlug(slug: string): Project | null {
+  const cached = projectCache.get(slug)
+  if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS) {
+    return cached.project
   }
-}
 
-export function getProjectBySlug(slug: string): Project | null {
+  const filePath = path.join(projectsDir, `${slug}.mdx`)
+  if (!fs.existsSync(filePath)) {
+    projectCache.set(slug, { project: null, timestamp: Date.now() })
+    return null
+  }
+
   try {
-    const filePath = path.join(projectsDir, `${slug}.mdx`)
-    if (!fs.existsSync(filePath)) return null
-
     const fileContents = fs.readFileSync(filePath, 'utf8')
     const { data, content } = matter(fileContents)
 
-    if (data.status !== 'published') return null
+    if (data.status !== 'published') {
+      projectCache.set(slug, { project: null, timestamp: Date.now() })
+      return null
+    }
 
-    return {
+    const project: Project = {
       slug,
       title: data.title || slug,
       description: data.description || '',
@@ -54,9 +53,32 @@ export function getProjectBySlug(slug: string): Project | null {
       category: data.category || undefined,
       body: content || '',
     }
+
+    projectCache.set(slug, { project, timestamp: Date.now() })
+    return project
   } catch (error) {
     return null
   }
+}
+
+function isPublishedProject(name: string): boolean {
+  const basename = name.replace(/\.mdx$/i, '')
+  return !name.startsWith('.') && !basename.startsWith('TEMPLATE') && !basename.includes('_')
+}
+
+export function getProjectSlugs(): string[] {
+  try {
+    const files = fs.readdirSync(projectsDir)
+    return files
+      .filter((name) => name.endsWith('.mdx') && isPublishedProject(name))
+      .map((name) => name.replace(/\.mdx$/i, ''))
+  } catch (error) {
+    return []
+  }
+}
+
+export function getProjectBySlug(slug: string): Project | null {
+  return getCachedProjectBySlug(slug)
 }
 
 export function getAllProjects(): ProjectMeta[] {

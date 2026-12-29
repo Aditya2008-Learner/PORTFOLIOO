@@ -277,13 +277,15 @@ function ExperimentTwo() {
 
     container.addEventListener('mousemove', handleMouseMove)
     container.addEventListener('touchmove', handleMouseMove, { passive: true })
+    window.addEventListener('resize', initCells)
 
     return () => {
-      if (rafRef.current) {
+      if (rafRef.current !== null) {
         cancelAnimationFrame(rafRef.current)
       }
       container.removeEventListener('mousemove', handleMouseMove)
       container.removeEventListener('touchmove', handleMouseMove)
+      window.removeEventListener('resize', initCells)
       cellsRef.current?.forEach(cell => cell.el.remove())
     }
   }, [density, mode, prefersReducedMotion])
