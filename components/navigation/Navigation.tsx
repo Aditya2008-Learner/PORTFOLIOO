@@ -15,7 +15,6 @@ const navItems = [
 
 export default function Navigation() {
   const [activeSection, setActiveSection] = useState('home')
-  const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const pathname = usePathname()
   const navRef = useRef<HTMLElement>(null)
@@ -33,16 +32,6 @@ export default function Navigation() {
 
     setMobileOpen(false)
   }, [pathname])
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20)
-    }
-
-    handleScroll()
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
 
   useEffect(() => {
     if (pathname !== '/') return
