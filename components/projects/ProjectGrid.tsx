@@ -93,21 +93,33 @@ export default function ProjectGrid({ projects }: { projects: ProjectMeta[] }) {
                 </div>
 
                 {/* Project Image */}
-                <div className="relative aspect-[4/3] mb-8 bg-graphite/10 overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
-                  {project.image ? (
+                <div className="relative aspect-[16/10] mb-8 bg-obsidian border border-graphite group-hover:border-signal-orange transition-colors duration-300 overflow-hidden">
+                  {project.image && project.image !== '/og-image.svg' ? (
                     <Image
                       src={project.image}
                       alt={project.title}
                       fill
-                      className="object-cover group-hover:scale-110 transition-transform duration-700"
+                      className="object-cover object-top grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
                       sizes="(max-width: 768px) 100vw, 400px"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center font-display text-7xl text-obsidian select-none">
-                      {project.title.charAt(0)}
+                    <div className="w-full h-full p-5 flex flex-col justify-between bg-obsidian">
+                      <div className="flex items-center justify-between border-b border-graphite pb-2 font-mono text-[9px] uppercase tracking-[0.2em] text-concrete">
+                        <span>SPEC // {String(index + 1).padStart(2, '0')}</span>
+                        <span className="text-signal-orange">{project.status} · {project.period}</span>
+                      </div>
+                      <div className="font-display text-xl font-bold uppercase tracking-tight text-bone group-hover:text-signal-orange transition-colors line-clamp-2">
+                        {project.title}
+                      </div>
+                      <div className="flex flex-wrap gap-1.5 pt-2 border-t border-graphite">
+                        {project.tech.slice(0, 3).map((t) => (
+                          <span key={t} className="text-[8px] font-mono px-1.5 py-0.5 border border-graphite text-concrete uppercase">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   )}
-                  <div className="absolute inset-0 border border-transparent group-hover:border-signal-orange/30 transition-colors pointer-events-none" />
                 </div>
 
                 {/* Project Title */}
@@ -116,7 +128,7 @@ export default function ProjectGrid({ projects }: { projects: ProjectMeta[] }) {
                 </h2>
                 
                 {/* Project Description */}
-                <p className="text-concrete text-sm font-body line-clamp-3 mb-8 h-15">
+                <p className="text-off-white/70 text-sm font-body line-clamp-3 mb-8">
                   {project.description}
                 </p>
 

@@ -57,18 +57,18 @@ export default function ProjectsPreview({ projects }: { projects: ProjectMeta[] 
           {projects.map((project, index) => (
             <div key={project.slug} className="project-item group">
               <Link href={`/projects/${project.slug}`} className="block relative">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
                   {/* Project Number - Left Aligned */}
                   <div className="lg:col-span-1">
                     <span className="project-number block font-display text-4xl text-graphite group-hover:text-signal-orange transition-colors">
-                      0{index + 1}
+                      {String(index + 1).padStart(2, '0')}
                     </span>
                   </div>
 
                   {/* Project Content */}
-                  <div className="project-content lg:col-span-4 order-2 lg:order-none flex flex-col justify-between h-full">
+                  <div className="project-content lg:col-span-4 order-2 lg:order-none flex flex-col justify-between">
                     <div>
-                      <div className="flex gap-2 mb-4">
+                      <div className="flex flex-wrap gap-2 mb-4">
                         {project.tech.slice(0, 2).map(t => (
                           <span 
                             key={t} 
@@ -85,32 +85,41 @@ export default function ProjectsPreview({ projects }: { projects: ProjectMeta[] 
                         {project.description}
                       </p>
                     </div>
-                    <div className="inline-flex items-center gap-4 text-xs font-mono text-bone group-hover:gap-6 transition-all mt-auto">
+                    <div className="inline-flex items-center gap-4 text-xs font-mono text-bone group-hover:gap-6 transition-all pt-4">
                       View Case Study <span className="text-signal-orange">→</span>
                     </div>
                   </div>
 
                 {/* Project Image */}
-                <div className="lg:col-span-7 project-image-container relative aspect-[16/10] overflow-hidden border border-graphite bg-graphite/20">
-                  {project.image ? (
+                <div className="lg:col-span-7 project-image-container relative aspect-[16/10] overflow-hidden border border-graphite group-hover:border-signal-orange transition-colors duration-300 bg-obsidian">
+                  {project.image && project.image !== '/og-image.svg' ? (
                     <Image
                       src={project.image}
                       alt={project.title}
                       fill
-                      className="object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
+                      className="object-cover object-top grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
                       sizes="(max-width: 1024px) 100vw, 800px"
                     />
                   ) : (
-                    <div className="w-full h-full p-8 flex flex-col justify-between bg-obsidian border-t-4 border-signal-orange">
-                      <div className="font-mono text-[10px] text-concrete">0{index + 1} // SPEC</div>
-                      <div className="font-display text-2xl font-bold uppercase">{project.title}</div>
-                      <div className="flex flex-wrap gap-2 text-[9px] font-mono text-concrete uppercase">{project.tech.slice(0, 3).join(' / ')}</div>
+                    <div className="w-full h-full p-6 md:p-8 flex flex-col justify-between bg-obsidian">
+                      <div className="flex items-center justify-between border-b border-graphite pb-4 font-mono text-[10px] uppercase tracking-[0.2em] text-concrete">
+                        <span>SPEC // {String(index + 1).padStart(2, '0')}</span>
+                        <span className="text-signal-orange">{project.status} · {project.period}</span>
+                      </div>
+                      <div className="font-display text-2xl md:text-3xl font-bold uppercase tracking-tight text-bone group-hover:text-signal-orange transition-colors">
+                        {project.title}
+                      </div>
+                      <div className="flex flex-wrap gap-2 pt-4 border-t border-graphite">
+                        {project.tech.slice(0, 4).map((t) => (
+                          <span key={t} className="text-[10px] font-mono px-2 py-0.5 border border-graphite text-concrete uppercase">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   )}
                   {/* Overlay */}
-                  <div className="absolute inset-0 bg-obsidian/20 group-hover:bg-transparent transition-colors duration-500" />
-                  {/* Hover border */}
-                  <div className="absolute inset-0 border border-transparent group-hover:border-signal-orange/30 transition-colors pointer-events-none" />
+                  <div className="absolute inset-0 bg-obsidian/15 group-hover:bg-transparent transition-colors duration-500 pointer-events-none" />
                 </div>
               </div>
             </Link>
