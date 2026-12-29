@@ -5,14 +5,12 @@ import { usePathname } from 'next/navigation'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-interface ScrollTriggerProviderProps {
-  children: React.ReactNode
-}
-
-export default function ScrollTriggerProvider({ children }: ScrollTriggerProviderProps) {
+export default function AnimationProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
 
   useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger)
+    
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     ScrollTrigger.defaults({
@@ -31,14 +29,9 @@ export default function ScrollTriggerProvider({ children }: ScrollTriggerProvide
 
     return () => {
       cancelAnimationFrame(timer)
-    }
-  }, [pathname])
-
-  useEffect(() => {
-    return () => {
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill())
     }
-  }, [])
+  }, [pathname])
 
   return <>{children}</>
 }

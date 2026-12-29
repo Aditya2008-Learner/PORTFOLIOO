@@ -7,8 +7,7 @@ import Navigation from '@/components/navigation/Navigation'
 import ScrollProgressAndTop from '@/components/navigation/ScrollProgressAndTop'
 import { METADATA_BASE } from '@/lib/metadata'
 import TransitionProvider from '@/components/animations/TransitionProvider'
-import ScrollTriggerProvider from '@/components/animations/ScrollTriggerProvider'
-import GSAPProvider from '@/components/animations/GSAPProvider'
+import AnimationProvider from '@/components/animations/AnimationProvider'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -80,16 +79,14 @@ export default function RootLayout({
           Skip to content
         </Link>
 
-        <GSAPProvider>
-          <ScrollTriggerProvider>
-            <Navigation />
-            <ScrollProgressAndTop />
-            <main id="main-content" tabIndex={-1} className="focus:outline-none">
-              <TransitionProvider>{children}</TransitionProvider>
-            </main>
-            <CustomCursor />
-          </ScrollTriggerProvider>
-        </GSAPProvider>
+        <AnimationProvider>
+          <Navigation />
+          <ScrollProgressAndTop />
+          <main id="main-content" tabIndex={-1} className="focus:outline-none">
+            <TransitionProvider>{children}</TransitionProvider>
+          </main>
+          <CustomCursor />
+        </AnimationProvider>
       </body>
     </html>
   )
