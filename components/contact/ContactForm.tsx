@@ -95,11 +95,11 @@ export default function ContactForm() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-7xl mx-auto"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
-            <div className="lg:col-span-7">
-              <span className="font-mono text-[10px] text-signal-orange tracking-widest uppercase block mb-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
+              <div className="lg:col-span-7">
+                <span className="font-mono text-[10px] text-signal-orange tracking-widest uppercase block mb-8">
                 Transmission // Establish Contact
-              </span>
+                </span>
               <h1 className="text-8xl md:text-8xl font-display font-bold uppercase tracking-tighter leading-[0.85] mb-12">
                 Message
               </h1>
@@ -274,9 +274,9 @@ export default function ContactForm() {
                     </ul>
                   </div>
                 </div>
+                </div>
             </div>
         </motion.div>
       </div>
     </section>
-  )
-}
+  )}
